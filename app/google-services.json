@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "36692159231",
+    "project_id": "nusantarawearnew1",
+    "storage_bucket": "nusantarawearnew1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:36692159231:android:ca4f6c6f73cf62e4337aca",
+        "android_client_info": {
+          "package_name": "com.example.nusantarawear_new1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXaWgtsJGO2uBrXXy3oIMGx8Ez3c746gc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
