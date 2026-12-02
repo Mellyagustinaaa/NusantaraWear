@@ -18,3 +18,7 @@ local.properties
 *.keystore
 /app/build
 /app/release
+
+.idea/
+.kotlin/
+gradle/.idea/
