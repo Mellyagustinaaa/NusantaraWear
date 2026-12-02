@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Tunik Baju Kurung Songket Pandai Sikek Minangkabau -->
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M86,32L154,32L176,68L158,80L148,60L158,150L82,150L92,60L82,80L64,68Z" />
+    <!-- Gold & Bronze Woven Songket Bands -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M102,32L120,48L138,32Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M90,82h60v12h-60z" />
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M86,108h68v12h-68z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M84,132h72v10h-72z" />
+    <!-- Geometric Diamond Details -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M106,60l6,6l-6,6l-6,-6zM120,60l6,6l-6,6l-6,-6zM134,60l6,6l-6,6l-6,-6z" />
+</vector>
+

@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Blangkon Jawa Tengah -->
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M102,22C102,16 138,16 138,22L142,34L98,34Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M98,30h44v4h-44z" />
+    <!-- Beskap Jawi Jangkep & Kebaya -->
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M80,40L160,40L178,74L160,86L150,66L152,114L88,114L90,66L80,86L62,74Z" />
+    <!-- Asymmetric Beskap Gold Buttons & Chain -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M108,40L132,68L132,114L128,114L128,70L104,40Z" />
+    <!-- Jarik Batik Skirt -->
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M88,114h64v38h-64z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M96,122L114,114L114,124L96,132ZM126,122L144,114L144,124L126,132ZM96,140L114,132L114,142L96,150ZM126,140L144,132L144,142L126,150Z" />
+</vector>
+

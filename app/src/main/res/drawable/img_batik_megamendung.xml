@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Outer Batik Mega Mendung -->
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M78,34L104,28L120,46L136,28L162,34L184,74L164,86L152,66L156,150L84,150L88,66L76,86L56,74Z" />
+    <!-- Inner Layer & Open Front Trim -->
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M112,42h16v108h-16z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M108,34h4v116h-4zM128,34h4v116h-4z" />
+    <!-- Cloud (Mega Mendung) Motifs -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M90,72c4,-5 12,-5 16,0c-4,5 -12,5 -16,0zM134,72c4,-5 12,-5 16,0c-4,5 -12,5 -16,0z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M90,98c4,-5 12,-5 16,0c-4,5 -12,5 -16,0zM134,98c4,-5 12,-5 16,0c-4,5 -12,5 -16,0z" />
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M90,124c4,-5 12,-5 16,0c-4,5 -12,5 -16,0zM134,124c4,-5 12,-5 16,0c-4,5 -12,5 -16,0z" />
+</vector>
+

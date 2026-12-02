@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Kawung & Beskap Nusantara Logo Emblem -->
+    <path
+        android:fillColor="@color/dark_brown"
+        android:pathData="M50,4C24.6,4 4,24.6 4,50s20.6,46 46,46 46,-20.6 46,-46S75.4,4 50,4z" />
+    <path
+        android:fillColor="@color/beige"
+        android:pathData="M50,14C65,14 76,26 76,40C76,26 65,14 50,14zM50,18C38,30 38,44 50,50C62,44 62,30 50,18zM50,82C38,70 38,56 50,50C62,56 62,70 50,82zM18,50C30,38 44,38 50,50C44,62 30,62 18,50zM82,50C70,38 56,38 50,50C56,62 70,62 82,50z" />
+    <path
+        android:fillColor="@color/terracotta"
+        android:pathData="M50,42a8,8 0 1,0 0,16a8,8 0 1,0 0,-16z" />
+    <path
+        android:fillColor="@color/cream"
+        android:pathData="M50,47a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
+</vector>
+

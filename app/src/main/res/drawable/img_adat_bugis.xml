@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Baju Bodo Sulawesi Selatan (Rectangular Short-Sleeve Bugis Blouse & Sarung Sutra) -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M106,20L120,12L134,20L130,32L110,32Z" />
+    <!-- Rectangular Baju Bodo -->
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M68,38h104v64h-104z" />
+    <!-- Gold Necklace & Simpolong Borders -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M104,38C104,54 136,54 136,38L130,38C130,48 110,48 110,38Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M68,94h104v8h-104zM68,38h8v64h-8zM164,38h8v64h-8z" />
+    <!-- Lipa Sabbe (Sarung Sutra Bugis) -->
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M86,102h68v50h-68z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M86,122h68v4h-68zM86,138h68v4h-68zM110,102h4v50h-4zM126,102h4v50h-4z" />
+</vector>
+

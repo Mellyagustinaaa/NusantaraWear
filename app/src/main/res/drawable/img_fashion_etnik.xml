@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Modern Ethnic Dress / Tunic -->
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M90,32L150,32L168,66L150,76L144,58L156,148L84,148L96,58L90,76L72,66Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M94,82h52v14h-52z" />
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M88,124h64v10h-64z" />
+</vector>

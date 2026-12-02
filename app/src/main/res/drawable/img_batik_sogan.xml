@@ -1,0 +1,49 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Ornamental Frame -->
+    <path
+        android:fillColor="#A88642"
+        android:fillAlpha="0.18"
+        android:pathData="M16,16h208v148h-208z" />
+    <!-- Kemeja Batik Tulis Sogan Kraton Solo -->
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M82,34L102,28L120,42L138,28L158,34L186,66L166,84L152,68L152,152L88,152L88,68L74,84L54,66Z" />
+    <!-- Collar & Placket -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M102,28L120,50L138,28L131,24L120,39L109,24Z" />
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M117,48h6v104h-6z" />
+    <!-- Diagonal Parang Sogan Gold Motifs -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M94,64L112,52L112,62L94,74Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M94,88L112,76L112,86L94,98Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M94,112L112,100L112,110L94,122Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M128,64L146,52L146,62L128,74Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M128,88L146,76L146,86L128,98Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M128,112L146,100L146,110L128,122Z" />
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M94,136h52v6h-52z" />
+</vector>
+

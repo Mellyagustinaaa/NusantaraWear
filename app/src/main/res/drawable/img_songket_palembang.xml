@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Kain & Selendang Songket Lepus Emas Palembang -->
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M72,30h96l10,122h-116z" />
+    <!-- Diagonal Gold Selendang Sash -->
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M72,44L168,94L168,112L72,62Z" />
+    <!-- Gold Pucuk Rebung Crown Border -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M76,152l11,-32l11,32zM98,152l11,-32l11,32zM120,152l11,-32l11,32zM142,152l11,-32l11,32z" />
+    <!-- Gold Thread Songket Stars -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M100,48l7,7l-7,7l-7,-7zM140,48l7,7l-7,7l-7,-7zM120,76l8,8l-8,8l-8,-8zM96,96l7,7l-7,7l-7,-7zM144,96l7,7l-7,7l-7,-7z" />
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M74,38h92v4h-92zM66,114h108v4h-108z" />
+</vector>
+

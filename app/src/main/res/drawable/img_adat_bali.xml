@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Payas Agung Bali Tall Gold Crown (Gelungan Agung) -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M120,10L138,28L132,44L108,44L102,28Z" />
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M114,22l6,-6l6,6l-6,6z" />
+    <!-- Ceremonial Gold Collar (Badong) & Prada Attire -->
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M82,46h76l10,106h-96z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M78,46C78,76 162,76 162,46Z" />
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M90,46C90,66 150,66 150,46Z" />
+    <!-- Kain Songket Prada Gold Motifs -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M86,88h68v10h-68zM84,116h72v10h-72zM114,72h12v80h-12z" />
+</vector>
+

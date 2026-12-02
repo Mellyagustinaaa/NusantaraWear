@@ -1,0 +1,39 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.NusantaraWear_new1" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/dark_brown</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/beige</item>
+        <item name="colorOnPrimaryContainer">@color/dark_brown</item>
+
+        <item name="colorSecondary">@color/terracotta</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/terracotta_light</item>
+        <item name="colorOnSecondaryContainer">@color/dark_brown</item>
+
+        <item name="android:colorBackground">@color/cream</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/beige</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/beige_dark</item>
+        <item name="colorError">@color/error_red</item>
+
+        <item name="android:statusBarColor">@color/dark_brown</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+
+    <style name="Theme.NusantaraWear_new1" parent="Base.Theme.NusantaraWear_new1" />
+
+    <!-- Shape styles -->
+    <style name="ShapeAppearance.NusantaraWear.RoundedImage" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="ShapeAppearance.NusantaraWear.Circle" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">NusantaraWear</string>
+    <string name="app_tagline">Katalog Busana &amp; Wastra Lokal Indonesia</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_product">Produk</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Auth -->
+    <string name="login_title">Selamat Datang Kembali</string>
+    <string name="login_subtitle">Masuk untuk menjelajahi dan mengelola koleksi wastra Nusantara</string>
+    <string name="register_title">Daftar Akun Baru</string>
+    <string name="register_subtitle">Bergabung bersama komunitas pecinta fashion lokal Indonesia</string>
+    <string name="label_full_name">Nama Lengkap</string>
+    <string name="hint_full_name">Masukkan nama lengkap Anda</string>
+    <string name="label_email">Alamat Email</string>
+    <string name="hint_email">nama@email.com</string>
+    <string name="label_password">Kata Sandi</string>
+    <string name="hint_password">Minimal 8 karakter</string>
+    <string name="label_confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="hint_confirm_password">Ulangi kata sandi Anda</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar Sekarang</string>
+    <string name="prompt_no_account">Belum memiliki akun? Daftar di sini</string>
+    <string name="prompt_has_account">Sudah memiliki akun? Masuk di sini</string>
+
+    <!-- Home -->
+    <string name="greeting_default">Selamat Datang, Pecinta Wastra</string>
+    <string name="banner_badge">KOLEKSI EKSKLUSIF NUSANTARA</string>
+    <string name="banner_title">Keanggunan Wastra Tradisional dalam Balutan Modern</string>
+    <string name="banner_desc">Temukan batik tulis, tenun ikat, songket, dan busana etnik terbaik karya pengrajin lokal Indonesia.</string>
+    <string name="btn_explore_catalog">Jelajahi Katalog</string>
+    <string name="section_categories">Kategori Pilihan</string>
+    <string name="section_latest_products">Produk Terbaru</string>
+    <string name="section_all_products">Koleksi NusantaraWear</string>
+    <string name="action_see_all">Lihat Semua</string>
+    <string name="action_open_catalog">Buka Katalog</string>
+    <string name="home_error_default">Gagal memuat produk dari server.</string>
+    <string name="home_empty_title">Belum Ada Koleksi Produk</string>
+    <string name="home_empty_desc">Mulai tambahkan koleksi pakaian tradisional dan modern Nusantara pertama Anda.</string>
+    <string name="cd_sound_toggle">Musik Nusantara</string>
+
+    <!-- Product & CRUD -->
+    <string name="catalog_title">Katalog Produk</string>
+    <string name="catalog_subtitle">Temukan dan kelola koleksi fashion lokal Indonesia</string>
+    <string name="search_hint">Cari nama batik, tenun, kebaya…</string>
+    <string name="product_count_default">Menampilkan semua produk</string>
+    <string name="btn_clear_filter">Hapus Filter</string>
+    <string name="btn_add_product">Tambah Produk</string>
+    <string name="add_product_title">Tambah Produk Baru</string>
+    <string name="edit_product_title">Perbarui Produk</string>
+    <string name="detail_product_title">Detail Produk</string>
+    <string name="label_product_photo">Foto Produk</string>
+    <string name="label_current_product_photo">Foto Produk Saat Ini</string>
+    <string name="subtitle_pick_photo">Ambil foto dari Kamera, pilih dari Galeri, atau Drag &amp; Drop gambar ke layar</string>
+    <string name="prompt_tap_pick_image">Ketuk untuk Kamera / Galeri atau Drag &amp; Drop</string>
+    <string name="hint_image_format">Format JPG, PNG, WEBP (Kamera, Galeri &amp; Drag-Drop)</string>
+    <string name="cd_image_preview">Pratinjau Gambar Produk</string>
+    <string name="label_product_name">Nama Produk</string>
+    <string name="label_product_category">Kategori Produk</string>
+    <string name="label_product_price">Harga (Rp)</string>
+    <string name="label_product_stock">Jumlah Stok</string>
+    <string name="label_product_desc">Deskripsi Produk</string>
+    <string name="btn_pick_image">Galeri / File</string>
+    <string name="btn_take_photo">Kamera</string>
+    <string name="btn_change_image">Galeri / File</string>
+    <string name="label_image_url">Link URL Gambar (Opsional)</string>
+    <string name="hint_image_url">https://... (Ketik atau klik tombol Tempel)</string>
+    <string name="btn_paste_url">Tempel</string>
+    <string name="btn_save_product">Simpan Produk</string>
+    <string name="btn_update_product">Simpan Perubahan</string>
+    <string name="btn_edit_product">Ubah Produk</string>
+    <string name="btn_delete_product">Hapus Produk</string>
+    <string name="btn_short_edit">Ubah</string>
+    <string name="btn_short_delete">Hapus</string>
+    <string name="btn_back">Kembali</string>
+    <string name="btn_retry">Coba Lagi</string>
+    <string name="empty_product_title">Produk Tidak Ditemukan</string>
+    <string name="empty_product_desc">Tidak ada produk yang cocok dengan kata kunci atau filter kategori yang dipilih.</string>
+    <string name="error_product_default">Terjadi kesalahan saat memuat produk.</string>
+
+    <!-- Categories -->
+    <string name="cat_all">Semua</string>
+    <string name="cat_pakaian_pengantin">Pakaian Pengantin</string>
+    <string name="cat_pakaian_formal">Pakaian Formal</string>
+    <string name="cat_pakaian_pesta">Pakaian Pesta</string>
+    <string name="cat_pakaian_upacara">Pakaian Upacara</string>
+    <string name="cat_batik">Batik</string>
+    <string name="cat_tenun">Tenun</string>
+    <string name="cat_songket">Songket</string>
+    <string name="cat_kebaya">Kebaya</string>
+    <string name="cat_fashion_etnik">Fashion Etnik</string>
+    <string name="cat_aksesoris">Aksesoris Lokal</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil Pengguna</string>
+    <string name="profile_loading">Memuat Profil…</string>
+    <string name="profile_verified_badge">Akun Terverifikasi NusantaraWear</string>
+    <string name="profile_account_info">Informasi Akun</string>
+    <string name="profile_label_uid">ID Pengguna (Firebase UID)</string>
+    <string name="profile_label_joined">Terdaftar Sejak</string>
+    <string name="profile_label_total_products">Jumlah Koleksi Katalog</string>
+    <string name="profile_default_total_products">0 Produk</string>
+    <string name="profile_about_title">Tentang NusantaraWear</string>
+    <string name="profile_about_desc">Platform katalog e-commerce fashion lokal Indonesia untuk melestarikan dan memperkenalkan karya Batik, Tenun, Songket, Kebaya, dan Busana Etnik Nusantara.</string>
+    <string name="profile_avatar_default">NW</string>
+    <string name="placeholder_dash">-</string>
+    <string name="btn_logout">Keluar dari Akun</string>
+    <string name="logout_confirm_title">Konfirmasi Keluar</string>
+    <string name="logout_confirm_message">Apakah Anda yakin ingin keluar dari sesi akun NusantaraWear?</string>
+    <string name="delete_confirm_title">Hapus Produk</string>
+    <string name="delete_confirm_message">Apakah Anda yakin ingin menghapus produk ini secara permanen?</string>
+    <string name="action_yes">Ya, Lanjutkan</string>
+    <string name="action_cancel">Batal</string>
+</resources>

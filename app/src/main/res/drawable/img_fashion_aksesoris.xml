@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Handwoven Ethnic Tote Bag / Aksesoris Lokal -->
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M96,62C96,42 106,30 120,30C134,30 144,42 144,62L136,62C136,46 129,38 120,38C111,38 104,46 104,62Z" />
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M76,62h88l10,84h-108z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M80,92h80v10h-80zM120,108l14,14l-14,14l-14,-14z" />
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M120,70a6,6 0 1,0 0,12a6,6 0 1,0 0,-12z" />
+</vector>

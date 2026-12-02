@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Tenun Ikat Woven Outer -->
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M80,36L104,30L120,48L136,30L160,36L180,74L160,86L150,68L154,148L86,148L90,68L80,86L60,74Z" />
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M114,48h12v100h-12z" />
+    <!-- Geometric Ikat Diamonds -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M100,66l8,10l-8,10l-8,-10zM140,66l8,10l-8,10l-8,-10zM100,102l8,10l-8,10l-8,-10zM140,102l8,10l-8,10l-8,-10z" />
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M86,134h68v8h-68z" />
+</vector>

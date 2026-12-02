@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Songket Gold & Dark Brown Kain / Tunic -->
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M78,34h84l12,114h-108z" />
+    <!-- Gold Pucuk Rebung Motifs -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M90,148l12,-34l12,34zM114,148l12,-34l12,34zM138,148l12,-34l12,34z" />
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M82,56h76v6h-76zM80,84h80v6h-80z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M120,64l10,10l-10,10l-10,-10z" />
+</vector>

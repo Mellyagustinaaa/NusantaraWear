@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Sortali Headband Batak Toba -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M100,20L120,14L140,20L136,30L104,30Z" />
+    <!-- Pakaian Adat Batak Toba & Kain Ulos -->
+    <path
+        android:fillColor="#1A120E"
+        android:pathData="M80,38L160,38L176,72L158,84L148,64L154,152L86,152L92,64L82,84L64,72Z" />
+    <!-- Diagonal Sacred Ulos Shawl (Selendang Ulos) -->
+    <path
+        android:fillColor="#6B4A2E"
+        android:pathData="M84,38L110,38L154,132L154,152L128,152L84,58Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M92,38L98,38L146,142L140,142Z" />
+    <!-- Ulos Ragi Hotang Fringe & Stripes -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M86,138h68v6h-68z" />
+</vector>
+

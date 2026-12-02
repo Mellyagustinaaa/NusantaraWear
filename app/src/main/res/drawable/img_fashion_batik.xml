@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="180dp"
+    android:viewportWidth="240"
+    android:viewportHeight="180">
+    <!-- Background -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M0,0h240v180h-240z" />
+    <!-- Batik Kawung Decorative Pattern -->
+    <path
+        android:fillColor="#A88642"
+        android:fillAlpha="0.25"
+        android:pathData="M40,40c15,-15 35,-15 50,0c-15,15 -35,15 -50,0zM150,130c15,-15 35,-15 50,0c-15,15 -35,15 -50,0z" />
+    <!-- Batik Shirt / Kemeja Silhouette -->
+    <path
+        android:fillColor="#3A2418"
+        android:pathData="M85,38L102,32L120,44L138,32L155,38L182,66L164,84L152,70L152,148L88,148L88,70L76,84L58,66Z" />
+    <!-- Collar & Placket -->
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M102,32L120,52L138,32L132,28L120,42L108,28Z" />
+    <path
+        android:fillColor="#A88642"
+        android:pathData="M117,50h6v98h-6z" />
+    <!-- Parang/Kawung Accents on Batik Shirt -->
+    <path
+        android:fillColor="#D5C4AE"
+        android:pathData="M98,68c6,-6 12,-6 18,0c-6,6 -12,6 -18,0zM124,68c6,-6 12,-6 18,0c-6,6 -12,6 -18,0zM98,94c6,-6 12,-6 18,0c-6,6 -12,6 -18,0zM124,94c6,-6 12,-6 18,0c-6,6 -12,6 -18,0zM98,120c6,-6 12,-6 18,0c-6,6 -12,6 -18,0zM124,120c6,-6 12,-6 18,0c-6,6 -12,6 -18,0z" />
+</vector>
