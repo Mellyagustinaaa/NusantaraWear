@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Koleksi users: pengguna yang login dapat membaca dan menulis profilnya sendiri
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.uid is string
+        && request.resource.data.nama is string
+        && request.resource.data.email is string;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Koleksi products: hanya pengguna yang sudah login yang dapat mengelola data produk (CRUD)
+    match /products/{productId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.namaProduk is string
+        && request.resource.data.namaProduk.size() > 0
+        && request.resource.data.deskripsi is string
+        && request.resource.data.deskripsi.size() > 0
+        && request.resource.data.harga is number
+        && request.resource.data.harga > 0
+        && request.resource.data.stok is number
+        && request.resource.data.stok >= 0
+        && request.resource.data.kategori is string;
+      allow delete: if request.auth != null;
+    }
+  }
+}
+
