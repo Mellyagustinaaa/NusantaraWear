@@ -1,0 +1,232 @@
+package com.example.nusantarawear_new1.data.repository
+
+import com.example.nusantarawear_new1.data.model.User
+import com.example.nusantarawear_new1.utils.Constants
+import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import com.google.firebase.auth.FirebaseAuthWeakPasswordException
+import com.google.firebase.auth.UserProfileChangeRequest
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.tasks.await
+
+class AuthRepository {
+
+    private val auth: FirebaseAuth?
+        get() = try {
+            FirebaseAuth.getInstance()
+        } catch (e: Exception) {
+            null
+        }
+
+    private val firestore: FirebaseFirestore?
+        get() = try {
+            FirebaseFirestore.getInstance()
+        } catch (e: Exception) {
+            null
+        }
+
+    fun isUserLoggedIn(): Boolean {
+        return auth?.currentUser != null || demoUserSession != null
+    }
+
+    fun getCurrentUserUid(): String? {
+        return auth?.currentUser?.uid ?: demoUserSession?.uid
+    }
+
+    suspend fun register(nama: String, email: String, password: String): Result<User> {
+        val firebaseAuth = auth
+        val db = firestore
+
+        if (firebaseAuth == null || db == null) {
+            val demoUser = User(
+                uid = "demo_user_${System.currentTimeMillis()}",
+                nama = nama.trim(),
+                email = email.trim(),
+                createdAt = System.currentTimeMillis()
+            )
+            demoUserSession = demoUser
+            return Result.success(demoUser)
+        }
+
+        return try {
+            val authResult = firebaseAuth.createUserWithEmailAndPassword(email.trim(), password).await()
+            val firebaseUser = authResult.user ?: return Result.failure(
+                IllegalStateException("Gagal membuat akun pengguna.")
+            )
+
+            val profileUpdates = UserProfileChangeRequest.Builder()
+                .setDisplayName(nama.trim())
+                .build()
+            firebaseUser.updateProfile(profileUpdates).await()
+
+            val newUser = User(
+                uid = firebaseUser.uid,
+                nama = nama.trim(),
+                email = email.trim(),
+                createdAt = System.currentTimeMillis()
+            )
+
+            db.collection(Constants.COLLECTION_USERS)
+                .document(firebaseUser.uid)
+                .set(newUser.toMap())
+                .await()
+
+            Result.success(newUser)
+        } catch (e: Exception) {
+            Result.failure(Exception(mapAuthExceptionMessage(e)))
+        }
+    }
+
+    suspend fun login(email: String, password: String): Result<User> {
+        val firebaseAuth = auth
+        val db = firestore
+
+        if (firebaseAuth == null || db == null) {
+            val nameFromEmail = email.substringBefore("@")
+                .replace(".", " ")
+                .split(" ")
+                .joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
+            val demoUser = demoUserSession ?: User(
+                uid = "demo_user_${System.currentTimeMillis()}",
+                nama = nameFromEmail.ifBlank { "Pengguna NusantaraWear" },
+                email = email.trim(),
+                createdAt = System.currentTimeMillis()
+            )
+            demoUserSession = demoUser
+            return Result.success(demoUser)
+        }
+
+        return try {
+            val authResult = firebaseAuth.signInWithEmailAndPassword(email.trim(), password).await()
+            val firebaseUser = authResult.user ?: return Result.failure(
+                IllegalStateException("Sesi pengguna tidak ditemukan.")
+            )
+
+            val userDoc = try {
+                db.collection(Constants.COLLECTION_USERS)
+                    .document(firebaseUser.uid)
+                    .get()
+                    .await()
+            } catch (e: Exception) {
+                null
+            }
+
+            val user = if (userDoc != null && userDoc.exists()) {
+                User.fromDocument(userDoc) ?: User(
+                    uid = firebaseUser.uid,
+                    nama = firebaseUser.displayName ?: email.substringBefore("@"),
+                    email = firebaseUser.email ?: email.trim(),
+                    createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
+                )
+            } else {
+                val fallbackUser = User(
+                    uid = firebaseUser.uid,
+                    nama = firebaseUser.displayName?.takeIf { it.isNotBlank() } ?: email.substringBefore("@"),
+                    email = firebaseUser.email ?: email.trim(),
+                    createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
+                )
+                try {
+                    db.collection(Constants.COLLECTION_USERS)
+                        .document(firebaseUser.uid)
+                        .set(fallbackUser.toMap())
+                        .await()
+                } catch (_: Exception) {
+                }
+                fallbackUser
+            }
+
+            Result.success(user)
+        } catch (e: Exception) {
+            Result.failure(Exception(mapAuthExceptionMessage(e)))
+        }
+    }
+
+    suspend fun getCurrentUserProfile(): Result<User> {
+        val firebaseAuth = auth
+        if (firebaseAuth == null) {
+            val user = demoUserSession ?: User(
+                uid = "demo_user_local",
+                nama = "Pengguna NusantaraWear",
+                email = "demo@nusantarawear.id",
+                createdAt = System.currentTimeMillis()
+            )
+            return Result.success(user)
+        }
+
+        val firebaseUser = firebaseAuth.currentUser ?: return Result.failure(
+            IllegalStateException("Pengguna belum masuk.")
+        )
+        val db = firestore
+
+        return try {
+            val doc = db?.collection(Constants.COLLECTION_USERS)
+                ?.document(firebaseUser.uid)
+                ?.get()
+                ?.await()
+
+            val user = if (doc != null && doc.exists()) {
+                User.fromDocument(doc)
+            } else {
+                null
+            } ?: User(
+                uid = firebaseUser.uid,
+                nama = firebaseUser.displayName?.takeIf { it.isNotBlank() }
+                    ?: firebaseUser.email?.substringBefore("@")
+                    ?: "Pengguna NusantaraWear",
+                email = firebaseUser.email ?: "-",
+                createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
+            )
+
+            Result.success(user)
+        } catch (e: Exception) {
+            val fallback = User(
+                uid = firebaseUser.uid,
+                nama = firebaseUser.displayName?.takeIf { it.isNotBlank() }
+                    ?: firebaseUser.email?.substringBefore("@")
+                    ?: "Pengguna NusantaraWear",
+                email = firebaseUser.email ?: "-",
+                createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
+            )
+            Result.success(fallback)
+        }
+    }
+
+    fun logout() {
+        auth?.signOut()
+        demoUserSession = null
+    }
+
+    private fun mapAuthExceptionMessage(e: Exception): String {
+        return when (e) {
+            is FirebaseAuthInvalidUserException ->
+                "Akun dengan email tersebut tidak ditemukan atau telah dinonaktifkan."
+            is FirebaseAuthInvalidCredentialsException ->
+                "Email atau kata sandi yang Anda masukkan salah. Silakan periksa kembali."
+            is FirebaseAuthUserCollisionException ->
+                "Alamat email ini sudah terdaftar. Silakan gunakan email lain atau masuk."
+            is FirebaseAuthWeakPasswordException ->
+                "Kata sandi terlalu lemah. Gunakan minimal 8 karakter."
+            is FirebaseNetworkException ->
+                "Koneksi internet terputus. Periksa jaringan Anda dan coba lagi."
+            else -> {
+                val msg = e.localizedMessage ?: ""
+                when {
+                    msg.contains("INVALID_LOGIN_CREDENTIALS", ignoreCase = true) ||
+                        msg.contains(" credential ", ignoreCase = true) ||
+                        msg.contains("password is invalid", ignoreCase = true) ->
+                        "Email atau kata sandi yang Anda masukkan salah."
+                    msg.contains("network", ignoreCase = true) ->
+                        "Gagal terhubung ke server. Periksa koneksi internet Anda."
+                    else -> msg.ifBlank { "Terjadi kesalahan autentikasi. Silakan coba lagi." }
+                }
+            }
+        }
+    }
+
+    companion object {
+        private var demoUserSession: User? = null
+    }
+}
