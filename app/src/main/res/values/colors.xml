@@ -3,32 +3,39 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Kode Warna Resmi NusantaraWear (Logo Wayang Palette) -->
-    <color name="nw_espresso_1A120E">#1A120E</color>
-    <color name="nw_dark_brown_3A2418">#3A2418</color>
-    <color name="nw_bronze_6B4A2E">#6B4A2E</color>
-    <color name="nw_gold_A88642">#A88642</color>
-    <color name="nw_sand_D5C4AE">#D5C4AE</color>
-    <color name="nw_charcoal_4A4A46">#4A4A46</color>
+    <!-- Palet resmi NusantaraWear (hijau hutan) -->
+    <color name="deep_forest">#0F1F17</color>      <!-- latar gelap utama -->
+    <color name="dark_pine">#1E3A2E</color>        <!-- kartu / panel / bar -->
+    <color name="logo_bg">#254633</color>          <!-- latar ikon launcher sesuai logo baru -->
+    <color name="forest_moss">#3E5A3F</color>      <!-- aksi utama, indikator aktif -->
+    <color name="sage_olive">#6B7F67</color>       <!-- aksen sekunder, ikon non-aktif, border halus -->
+    <color name="warm_stone">#C7CBB8</color>       <!-- teks utama / ikon terang -->
+    <color name="charcoal_olive">#3D4337</color>   <!-- stroke, divider, container netral -->
 
-    <!-- Pemetaan Warna Komponen UI Modern & Minimalis -->
-    <color name="cream">#F8F5F0</color>
-    <color name="dark_brown">#3A2418</color>
-    <color name="dark_brown_variant">#1A120E</color>
-    <color name="beige">#EFE9DF</color>
-    <color name="beige_dark">#D5C4AE</color>
-    <color name="terracotta">#A88642</color>
-    <color name="terracotta_light">#F5EFE4</color>
-    <color name="text_primary">#1A120E</color>
-    <color name="text_secondary">#4A4A46</color>
-    <color name="text_hint">#6B4A2E</color>
+    <!-- Turunan untuk kontras (WCAG): teks sekunder = warm_stone yang diredam -->
+    <color name="text_secondary_tint">#A3AA94</color>
+    <color name="ripple_card">#33C7CBB8</color>
+    <color name="scrim_badge">#D90F1F17</color>
+    <color name="skeleton_block">#3D4337</color>
 
-    <!-- Status Colors -->
-    <color name="success_green">#2E7D32</color>
-    <color name="success_bg">#E8F5E9</color>
-    <color name="error_red">#B3261E</color>
-    <color name="error_bg">#F9DEDC</color>
-    <color name="warning_amber">#A88642</color>
-    <color name="divider_color">#EDE6DA</color>
-    <color name="overlay_dark">#991A120E</color>
+    <!-- Pemetaan komponen UI (nama lama dipertahankan agar layout tetap konsisten) -->
+    <color name="cream">#0F1F17</color>
+    <color name="dark_brown">#C7CBB8</color>
+    <color name="dark_brown_variant">#0F1F17</color>
+    <color name="beige">#3D4337</color>
+    <color name="beige_dark">#6B7F67</color>
+    <color name="terracotta">#C7CBB8</color>
+    <color name="terracotta_light">#1E3A2E</color>
+    <color name="text_primary">#C7CBB8</color>
+    <color name="text_secondary">#A3AA94</color>
+    <color name="text_hint">#6B7F67</color>
+
+    <!-- Status -->
+    <color name="success_green">#9BD2A0</color>
+    <color name="success_bg">#1E3A2E</color>
+    <color name="error_red">#FFB4AB</color>
+    <color name="error_bg">#5C1F1B</color>
+    <color name="warning_amber">#C7CBB8</color>
+    <color name="divider_color">#3D4337</color>
+    <color name="overlay_dark">#990F1F17</color>
 </resources>

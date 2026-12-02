@@ -17,7 +17,9 @@ import com.example.nusantarawear_new1.R
 import com.example.nusantarawear_new1.data.model.Product
 import com.example.nusantarawear_new1.databinding.FragmentProductBinding
 import com.example.nusantarawear_new1.utils.Constants
+import com.example.nusantarawear_new1.utils.MicroInteractions
 import com.example.nusantarawear_new1.utils.NetworkUtils
+import com.example.nusantarawear_new1.utils.SessionManager
 import com.example.nusantarawear_new1.utils.UiState
 import com.example.nusantarawear_new1.viewmodel.ProductViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -53,6 +55,7 @@ class ProductFragment : Fragment() {
         setupRecyclerView()
         setupSearchAndFilter()
         setupClickListeners()
+        applyRoleBasedUi()
         observeViewModel()
 
         if (productViewModel.productsState.value is UiState.Idle) {
@@ -60,10 +63,22 @@ class ProductFragment : Fragment() {
         }
     }
 
+    private fun applyRoleBasedUi() {
+        val isSeller = SessionManager.isSeller()
+        binding.fabAddProduct.visibility = if (isSeller) View.VISIBLE else View.GONE
+        MicroInteractions.applyButtonPressAnimation(
+            binding.fabAddProduct,
+            binding.btnClearFilter,
+            binding.btnEmptyResetFilter,
+            binding.btnRetryProduct
+        )
+    }
+
     private fun setupRecyclerView() {
         val spanCount = if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) 3 else 2
         productAdapter = ProductAdapter(
             isHorizontal = false,
+            isSeller = SessionManager.isSeller(),
             onItemClick = { product -> openProductDetail(product) },
             onEditClick = { product -> openEditProduct(product) },
             onDeleteClick = { product -> confirmDeleteProduct(product) }
@@ -168,18 +183,24 @@ class ProductFragment : Fragment() {
         productViewModel.productsState.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is UiState.Loading -> {
-                    binding.progressBarProduct.visibility = View.VISIBLE
+                    binding.progressBarProduct.visibility = View.GONE
                     binding.layoutErrorProduct.visibility = View.GONE
                     binding.layoutEmptyProduct.visibility = View.GONE
                     binding.rvProducts.visibility = View.GONE
+                    binding.layoutSkeletonProduct.shimmerGridRoot.visibility = View.VISIBLE
+                    binding.layoutSkeletonProduct.shimmerGridRoot.startShimmer()
                 }
                 is UiState.Success -> {
                     binding.progressBarProduct.visibility = View.GONE
+                    binding.layoutSkeletonProduct.shimmerGridRoot.stopShimmer()
+                    binding.layoutSkeletonProduct.shimmerGridRoot.visibility = View.GONE
                     binding.layoutErrorProduct.visibility = View.GONE
                     renderFilteredProducts(productViewModel.filteredProducts.value.orEmpty())
                 }
                 is UiState.Error -> {
                     binding.progressBarProduct.visibility = View.GONE
+                    binding.layoutSkeletonProduct.shimmerGridRoot.stopShimmer()
+                    binding.layoutSkeletonProduct.shimmerGridRoot.visibility = View.GONE
                     binding.rvProducts.visibility = View.GONE
                     binding.layoutEmptyProduct.visibility = View.GONE
                     binding.layoutErrorProduct.visibility = View.VISIBLE
@@ -187,6 +208,8 @@ class ProductFragment : Fragment() {
                 }
                 is UiState.Idle -> {
                     binding.progressBarProduct.visibility = View.GONE
+                    binding.layoutSkeletonProduct.shimmerGridRoot.stopShimmer()
+                    binding.layoutSkeletonProduct.shimmerGridRoot.visibility = View.GONE
                 }
             }
         }
@@ -226,13 +249,16 @@ class ProductFragment : Fragment() {
                 binding.btnEmptyResetFilter.visibility = View.VISIBLE
             } else {
                 binding.tvEmptyTitleProduct.text = "Katalog Masih Kosong"
-                binding.tvEmptyMessageProduct.text =
+                binding.tvEmptyMessageProduct.text = if (SessionManager.isSeller()) {
                     "Belum ada produk di dalam katalog. Gunakan tombol + Tambah Produk di kanan bawah untuk menambahkan koleksi pertama Anda."
+                } else {
+                    "Belum ada produk yang tersedia di katalog saat ini."
+                }
                 binding.btnEmptyResetFilter.visibility = View.GONE
             }
         } else {
             binding.layoutEmptyProduct.visibility = View.GONE
-            binding.rvProducts.visibility = View.VISIBLE
+            MicroInteractions.fadeInContent(binding.rvProducts)
         }
     }
 
@@ -255,6 +281,10 @@ class ProductFragment : Fragment() {
     }
 
     private fun openAddProduct() {
+        if (!SessionManager.isSeller()) {
+            Toast.makeText(requireContext(), getString(R.string.access_denied_seller_only), Toast.LENGTH_LONG).show()
+            return
+        }
         val intent = Intent(requireContext(), AddProductActivity::class.java)
         crudActivityLauncher.launch(intent)
     }
@@ -276,6 +306,10 @@ class ProductFragment : Fragment() {
     }
 
     private fun openEditProduct(product: Product) {
+        if (!SessionManager.isSeller()) {
+            Toast.makeText(requireContext(), getString(R.string.access_denied_seller_only), Toast.LENGTH_LONG).show()
+            return
+        }
         val intent = Intent(requireContext(), EditProductActivity::class.java).apply {
             putExtra(Constants.EXTRA_PRODUCT_ID, product.id)
             putExtra(Constants.EXTRA_PRODUCT_NAME, product.namaProduk)
@@ -291,6 +325,10 @@ class ProductFragment : Fragment() {
     }
 
     private fun confirmDeleteProduct(product: Product) {
+        if (!SessionManager.isSeller()) {
+            Toast.makeText(requireContext(), getString(R.string.access_denied_seller_only), Toast.LENGTH_LONG).show()
+            return
+        }
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(getString(R.string.delete_confirm_title))
             .setMessage("Apakah Anda yakin ingin menghapus produk \"${product.namaProduk}\" secara permanen?")
@@ -310,6 +348,7 @@ class ProductFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        _binding?.layoutSkeletonProduct?.shimmerGridRoot?.stopShimmer()
         super.onDestroyView()
         _binding = null
     }

@@ -22,7 +22,9 @@ import com.example.nusantarawear_new1.ui.product.EditProductActivity
 import com.example.nusantarawear_new1.ui.product.ProductAdapter
 import com.example.nusantarawear_new1.ui.product.ProductDetailActivity
 import com.example.nusantarawear_new1.utils.Constants
+import com.example.nusantarawear_new1.utils.MicroInteractions
 import com.example.nusantarawear_new1.utils.NetworkUtils
+import com.example.nusantarawear_new1.utils.SessionManager
 import com.example.nusantarawear_new1.utils.SoundManager
 import com.example.nusantarawear_new1.utils.UiState
 import com.example.nusantarawear_new1.viewmodel.AuthViewModel
@@ -62,6 +64,7 @@ class HomeFragment : Fragment() {
 
         setupRecyclerViews()
         setupClickListeners()
+        applyRoleBasedUi()
         observeViewModels()
 
         if (authViewModel.userProfileState.value is UiState.Idle) {
@@ -72,9 +75,26 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private fun applyRoleBasedUi() {
+        val isSeller = SessionManager.isSeller()
+        binding.btnEmptyAddProduct.visibility = if (isSeller) View.VISIBLE else View.GONE
+        MicroInteractions.applyCardTouchFeedback(
+            binding.cardBanner,
+            binding.cardSoundToggle,
+            binding.cardAvatarProfile
+        )
+        MicroInteractions.applyButtonPressAnimation(
+            binding.btnExploreCatalog,
+            binding.btnEmptyAddProduct,
+            binding.btnRetryHome
+        )
+    }
+
     private fun setupRecyclerViews() {
+        val isSeller = SessionManager.isSeller()
         latestAdapter = ProductAdapter(
             isHorizontal = true,
+            isSeller = isSeller,
             onItemClick = { product -> openProductDetail(product) }
         )
         binding.rvLatestProducts.apply {
@@ -85,6 +105,7 @@ class HomeFragment : Fragment() {
         val spanCount = if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) 3 else 2
         homeProductsAdapter = ProductAdapter(
             isHorizontal = false,
+            isSeller = isSeller,
             onItemClick = { product -> openProductDetail(product) },
             onEditClick = { product -> openEditProduct(product) },
             onDeleteClick = { product -> confirmDeleteProduct(product) }
@@ -169,7 +190,7 @@ class HomeFragment : Fragment() {
     private fun observeViewModels() {
         authViewModel.userProfileState.observe(viewLifecycleOwner) { state ->
             if (state is UiState.Success) {
-                binding.tvGreeting.text = "Halo, ${state.data.nama}!"
+                binding.tvGreeting.text = "Halo, ${state.data.nama} (${state.data.userRole.label})!"
             }
         }
 
@@ -180,13 +201,17 @@ class HomeFragment : Fragment() {
         productViewModel.productsState.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is UiState.Loading -> {
-                    binding.progressBarHome.visibility = View.VISIBLE
+                    binding.progressBarHome.visibility = View.GONE
                     binding.layoutErrorHome.visibility = View.GONE
                     binding.layoutEmptyHome.visibility = View.GONE
                     binding.sectionLatestContainer.visibility = View.GONE
+                    binding.layoutSkeletonHome.shimmerGridRoot.visibility = View.VISIBLE
+                    binding.layoutSkeletonHome.shimmerGridRoot.startShimmer()
                 }
                 is UiState.Success -> {
                     binding.progressBarHome.visibility = View.GONE
+                    binding.layoutSkeletonHome.shimmerGridRoot.stopShimmer()
+                    binding.layoutSkeletonHome.shimmerGridRoot.visibility = View.GONE
                     binding.layoutErrorHome.visibility = View.GONE
                     val products = state.data
                     if (products.isEmpty()) {
@@ -194,12 +219,14 @@ class HomeFragment : Fragment() {
                         binding.sectionLatestContainer.visibility = View.GONE
                     } else {
                         binding.layoutEmptyHome.visibility = View.GONE
-                        binding.sectionLatestContainer.visibility = View.VISIBLE
+                        MicroInteractions.fadeInContent(binding.sectionLatestContainer)
                         homeProductsAdapter.submitList(products)
                     }
                 }
                 is UiState.Error -> {
                     binding.progressBarHome.visibility = View.GONE
+                    binding.layoutSkeletonHome.shimmerGridRoot.stopShimmer()
+                    binding.layoutSkeletonHome.shimmerGridRoot.visibility = View.GONE
                     binding.layoutEmptyHome.visibility = View.GONE
                     binding.sectionLatestContainer.visibility = View.GONE
                     binding.layoutErrorHome.visibility = View.VISIBLE
@@ -207,6 +234,8 @@ class HomeFragment : Fragment() {
                 }
                 is UiState.Idle -> {
                     binding.progressBarHome.visibility = View.GONE
+                    binding.layoutSkeletonHome.shimmerGridRoot.stopShimmer()
+                    binding.layoutSkeletonHome.shimmerGridRoot.visibility = View.GONE
                 }
             }
         }
@@ -227,6 +256,10 @@ class HomeFragment : Fragment() {
     }
 
     private fun openAddProduct() {
+        if (!SessionManager.isSeller()) {
+            Toast.makeText(requireContext(), getString(R.string.access_denied_seller_only), Toast.LENGTH_LONG).show()
+            return
+        }
         val intent = Intent(requireContext(), AddProductActivity::class.java)
         crudActivityLauncher.launch(intent)
     }
@@ -248,6 +281,10 @@ class HomeFragment : Fragment() {
     }
 
     private fun openEditProduct(product: Product) {
+        if (!SessionManager.isSeller()) {
+            Toast.makeText(requireContext(), getString(R.string.access_denied_seller_only), Toast.LENGTH_LONG).show()
+            return
+        }
         val intent = Intent(requireContext(), EditProductActivity::class.java).apply {
             putExtra(Constants.EXTRA_PRODUCT_ID, product.id)
             putExtra(Constants.EXTRA_PRODUCT_NAME, product.namaProduk)
@@ -263,6 +300,10 @@ class HomeFragment : Fragment() {
     }
 
     private fun confirmDeleteProduct(product: Product) {
+        if (!SessionManager.isSeller()) {
+            Toast.makeText(requireContext(), getString(R.string.access_denied_seller_only), Toast.LENGTH_LONG).show()
+            return
+        }
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(getString(R.string.delete_confirm_title))
             .setMessage("Apakah Anda yakin ingin menghapus produk \"${product.namaProduk}\" dari katalog?")
@@ -289,6 +330,7 @@ class HomeFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        _binding?.layoutSkeletonHome?.shimmerGridRoot?.stopShimmer()
         super.onDestroyView()
         _binding = null
     }

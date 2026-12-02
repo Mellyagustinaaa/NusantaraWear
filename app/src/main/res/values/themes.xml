@@ -1,30 +1,66 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.NusantaraWear_new1" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/dark_brown</item>
+    <!-- Tema gelap hijau hutan NusantaraWear -->
+    <style name="Base.Theme.NusantaraWear_new1" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/forest_moss</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/beige</item>
-        <item name="colorOnPrimaryContainer">@color/dark_brown</item>
+        <item name="colorPrimaryContainer">@color/dark_pine</item>
+        <item name="colorOnPrimaryContainer">@color/warm_stone</item>
 
-        <item name="colorSecondary">@color/terracotta</item>
-        <item name="colorOnSecondary">@color/white</item>
-        <item name="colorSecondaryContainer">@color/terracotta_light</item>
-        <item name="colorOnSecondaryContainer">@color/dark_brown</item>
+        <item name="colorSecondary">@color/sage_olive</item>
+        <item name="colorOnSecondary">@color/deep_forest</item>
+        <item name="colorSecondaryContainer">@color/forest_moss</item>
+        <item name="colorOnSecondaryContainer">@color/warm_stone</item>
 
-        <item name="android:colorBackground">@color/cream</item>
-        <item name="colorSurface">@color/white</item>
-        <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorSurfaceVariant">@color/beige</item>
-        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="colorOutline">@color/beige_dark</item>
+        <item name="android:colorBackground">@color/deep_forest</item>
+        <item name="colorSurface">@color/dark_pine</item>
+        <item name="colorOnSurface">@color/warm_stone</item>
+        <item name="colorSurfaceVariant">@color/charcoal_olive</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary_tint</item>
+        <item name="colorOutline">@color/sage_olive</item>
+        <item name="colorOutlineVariant">@color/charcoal_olive</item>
         <item name="colorError">@color/error_red</item>
+        <item name="colorOnError">@color/deep_forest</item>
+        <item name="colorControlActivated">@color/warm_stone</item>
+        <item name="colorControlNormal">@color/text_secondary_tint</item>
 
-        <item name="android:statusBarColor">@color/dark_brown</item>
-        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:statusBarColor">@color/deep_forest</item>
+        <item name="android:navigationBarColor">@color/dark_pine</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+
+        <item name="materialCardViewStyle">@style/Widget.NusantaraWear.Card</item>
+        <item name="textInputStyle">@style/Widget.NusantaraWear.TextInput</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.NusantaraWear.Dialog</item>
     </style>
 
     <style name="Theme.NusantaraWear_new1" parent="Base.Theme.NusantaraWear_new1" />
+
+    <!-- Kartu: stroke halus + ripple selaras palet -->
+    <style name="Widget.NusantaraWear.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="rippleColor">@color/ripple_card</item>
+        <item name="cardBackgroundColor">@color/dark_pine</item>
+        <item name="strokeColor">@color/charcoal_olive</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- Input: outline sage (kontras >= 3:1), fokus warm stone -->
+    <style name="Widget.NusantaraWear.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/text_input_stroke</item>
+        <item name="hintTextColor">@color/warm_stone</item>
+        <item name="boxStrokeErrorColor">@color/error_red</item>
+    </style>
+
+    <style name="Widget.NusantaraWear.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxStrokeColor">@color/text_input_stroke</item>
+        <item name="hintTextColor">@color/warm_stone</item>
+        <item name="boxStrokeErrorColor">@color/error_red</item>
+    </style>
+
+    <!-- Dialog: tombol teks memakai warm stone agar terbaca di panel gelap -->
+    <style name="ThemeOverlay.NusantaraWear.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/warm_stone</item>
+        <item name="colorOnSurface">@color/warm_stone</item>
+        <item name="colorSurface">@color/dark_pine</item>
+    </style>
 
     <!-- Shape styles -->
     <style name="ShapeAppearance.NusantaraWear.RoundedImage" parent="ShapeAppearance.Material3.MediumComponent">

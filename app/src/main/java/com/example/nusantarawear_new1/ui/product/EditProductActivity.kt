@@ -23,7 +23,9 @@ import com.example.nusantarawear_new1.ui.auth.LoginActivity
 import com.example.nusantarawear_new1.utils.Constants
 import com.example.nusantarawear_new1.utils.FormatUtils
 import com.example.nusantarawear_new1.utils.ImagePickerHelper
+import com.example.nusantarawear_new1.utils.MicroInteractions
 import com.example.nusantarawear_new1.utils.NetworkUtils
+import com.example.nusantarawear_new1.utils.SessionManager
 import com.example.nusantarawear_new1.utils.UiState
 import com.example.nusantarawear_new1.viewmodel.AuthViewModel
 import com.example.nusantarawear_new1.viewmodel.ProductViewModel
@@ -120,6 +122,11 @@ class EditProductActivity : AppCompatActivity() {
             return
         }
 
+        // RBAC Guard: Hanya Penjual yang diperbolehkan mengubah produk
+        if (!com.example.nusantarawear_new1.utils.AccessControl.enforceSellerScreen(this)) {
+            return
+        }
+
         binding = ActivityEditProductBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -138,6 +145,12 @@ class EditProductActivity : AppCompatActivity() {
         setupInputListeners()
         setupClickListeners()
         setupDragAndDropTargets()
+        MicroInteractions.applyButtonPressAnimation(
+            binding.btnUpdateProduct,
+            binding.btnTakePhotoEdit,
+            binding.btnChangeImageEdit,
+            binding.btnPasteUrlEdit
+        )
         observeViewModel()
     }
 

@@ -25,6 +25,17 @@
     <string name="prompt_no_account">Belum memiliki akun? Daftar di sini</string>
     <string name="prompt_has_account">Sudah memiliki akun? Masuk di sini</string>
 
+    <!-- Peran pengguna (RBAC) -->
+    <string name="role_login_label">Masuk sebagai</string>
+    <string name="role_register_label">Daftar sebagai</string>
+    <string name="role_buyer">Pembeli</string>
+    <string name="role_seller">Penjual</string>
+    <string name="role_buyer_desc">Jelajahi katalog dan lihat detail produk</string>
+    <string name="role_seller_desc">Kelola produk: tambah, ubah, hapus</string>
+    <string name="profile_label_role">Peran Akun</string>
+    <string name="access_denied_seller_only">Fitur ini hanya untuk akun Penjual. Masuk atau daftar sebagai Penjual untuk mengelola produk.</string>
+    <string name="access_denied_not_owner">Anda hanya dapat mengubah atau menghapus produk milik Anda sendiri.</string>
+
     <!-- Home -->
     <string name="greeting_default">Selamat Datang, Pecinta Wastra</string>
     <string name="banner_badge">KOLEKSI EKSKLUSIF NUSANTARA</string>
@@ -74,6 +85,9 @@
     <string name="btn_delete_product">Hapus Produk</string>
     <string name="btn_short_edit">Ubah</string>
     <string name="btn_short_delete">Hapus</string>
+    <string name="btn_buy_now">Beli Sekarang</string>
+    <string name="btn_favorite">Favorit</string>
+    <string name="btn_favorited">Tersimpan</string>
     <string name="btn_back">Kembali</string>
     <string name="btn_retry">Coba Lagi</string>
     <string name="empty_product_title">Produk Tidak Ditemukan</string>

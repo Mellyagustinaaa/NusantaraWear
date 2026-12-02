@@ -9,9 +9,14 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.nusantarawear_new1.R
+import com.example.nusantarawear_new1.data.model.UserRole
 import com.example.nusantarawear_new1.databinding.FragmentProfileBinding
 import com.example.nusantarawear_new1.ui.auth.LoginActivity
+import com.example.nusantarawear_new1.ui.product.AddProductActivity
+import com.example.nusantarawear_new1.utils.AccessControl
 import com.example.nusantarawear_new1.utils.FormatUtils
+import com.example.nusantarawear_new1.utils.MicroInteractions
+import com.example.nusantarawear_new1.utils.SessionManager
 import com.example.nusantarawear_new1.utils.UiState
 import com.example.nusantarawear_new1.viewmodel.AuthViewModel
 import com.example.nusantarawear_new1.viewmodel.ProductViewModel
@@ -38,9 +43,35 @@ class ProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        renderRoleInfo(SessionManager.getCurrentRole())
         authViewModel.loadUserProfile()
         observeViewModels()
         setupClickListeners()
+        MicroInteractions.applyButtonPressAnimation(
+            binding.btnLogout,
+            binding.btnRolePrimaryAction,
+            binding.btnSellerAddProduct
+        )
+    }
+
+    private fun renderRoleInfo(role: UserRole) {
+        val isSeller = role == UserRole.SELLER
+        binding.tvProfileRoleBadge.text = if (isSeller) {
+            "Akun Penjual • Akses Penuh"
+        } else {
+            "Akun Pembeli • Mode Belanja"
+        }
+        binding.tvInfoRole.text = if (isSeller) {
+            "${role.label} (Kelola & Jual Produk)"
+        } else {
+            "${role.label} (Jelajah & Pesan Produk)"
+        }
+        binding.btnRolePrimaryAction.text = if (isSeller) {
+            "Pesanan Masuk"
+        } else {
+            "Pesanan & Favorit Saya"
+        }
+        binding.btnSellerAddProduct.visibility = if (isSeller) View.VISIBLE else View.GONE
     }
 
     private fun observeViewModels() {
@@ -55,6 +86,7 @@ class ProfileFragment : Fragment() {
                     binding.tvInfoUid.text = user.uid
                     binding.tvInfoCreatedAt.text = FormatUtils.formatDate(user.createdAt)
                     binding.tvAvatarInitial.text = extractInitials(user.nama)
+                    renderRoleInfo(user.userRole)
                 }
                 is UiState.Error -> {
                     binding.tvProfileName.text = "Pengguna NusantaraWear"
@@ -81,8 +113,44 @@ class ProfileFragment : Fragment() {
     }
 
     private fun setupClickListeners() {
+        binding.btnRolePrimaryAction.setOnClickListener {
+            showRoleSummaryDialog()
+        }
+        binding.btnSellerAddProduct.setOnClickListener {
+            if (AccessControl.guardSellerAction(requireContext())) {
+                startActivity(Intent(requireContext(), AddProductActivity::class.java))
+            }
+        }
         binding.btnLogout.setOnClickListener {
             showLogoutConfirmationDialog()
+        }
+    }
+
+    private fun showRoleSummaryDialog() {
+        val orders = SessionManager.getRecordedOrders()
+        if (SessionManager.isSeller()) {
+            val message = if (orders.isEmpty()) {
+                "Belum ada pesanan masuk dari pembeli."
+            } else {
+                orders.joinToString("\n\n") { "• $it" }
+            }
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Daftar Pesanan Masuk (${orders.size})")
+                .setMessage(message)
+                .setPositiveButton("Tutup", null)
+                .show()
+        } else {
+            val favCount = SessionManager.getFavoriteIds().size
+            val orderText = if (orders.isEmpty()) {
+                "Belum ada pesanan yang dibuat."
+            } else {
+                orders.joinToString("\n") { "• $it" }
+            }
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Aktivitas Pembeli")
+                .setMessage("Produk Favorit Tersimpan: $favCount item\n\nRiwayat Pesanan (${orders.size}):\n$orderText")
+                .setPositiveButton("Tutup", null)
+                .show()
         }
     }
 
@@ -112,4 +180,3 @@ class ProfileFragment : Fragment() {
         _binding = null
     }
 }
-

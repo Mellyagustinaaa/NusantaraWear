@@ -3,6 +3,7 @@ package com.example.nusantarawear_new1
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import com.example.nusantarawear_new1.utils.SessionManager
 import com.example.nusantarawear_new1.utils.SoundManager
 
 class NusantaraWearApp : Application(), Application.ActivityLifecycleCallbacks {
@@ -11,6 +12,7 @@ class NusantaraWearApp : Application(), Application.ActivityLifecycleCallbacks {
 
     override fun onCreate() {
         super.onCreate()
+        SessionManager.init(this)
         SoundManager.init(this)
         registerActivityLifecycleCallbacks(this)
     }

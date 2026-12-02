@@ -11,6 +11,7 @@ import com.example.nusantarawear_new1.ui.auth.LoginActivity
 import com.example.nusantarawear_new1.ui.home.HomeFragment
 import com.example.nusantarawear_new1.ui.product.ProductFragment
 import com.example.nusantarawear_new1.ui.profile.ProfileFragment
+import com.example.nusantarawear_new1.utils.SessionManager
 import com.example.nusantarawear_new1.viewmodel.AuthViewModel
 import com.example.nusantarawear_new1.viewmodel.ProductViewModel
 
@@ -55,6 +56,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupBottomNavigation() {
+        val productMenuItem = binding.bottomNavigation.menu.findItem(R.id.nav_product)
+        productMenuItem?.title = if (SessionManager.isSeller()) "Kelola" else "Katalog"
+
         binding.bottomNavigation.selectedItemId = currentNavItemId
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             if (currentNavItemId != item.itemId || supportFragmentManager.findFragmentById(R.id.fragmentContainer) == null) {

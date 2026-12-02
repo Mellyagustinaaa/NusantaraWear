@@ -17,7 +17,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/white"
+            android:background="@color/dark_pine"
             android:elevation="2dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -93,7 +93,7 @@
                 app:cardBackgroundColor="@color/beige"
                 app:cardCornerRadius="21dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/terracotta"
+                app:strokeColor="@color/sage_olive"
                 app:strokeWidth="1.5dp">
 
                 <ImageView
@@ -150,7 +150,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="@string/banner_desc"
-                    android:textColor="@color/beige_dark"
+                    android:textColor="@color/warm_stone"
                     android:textSize="13sp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -160,10 +160,10 @@
                     android:layout_marginTop="16dp"
                     android:text="@string/btn_explore_catalog"
                     android:textAllCaps="false"
-                    android:textColor="@color/dark_brown"
+                    android:textColor="@color/deep_forest"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    app:backgroundTint="@color/cream"
+                    app:backgroundTint="@color/warm_stone"
                     app:cornerRadius="12dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -220,7 +220,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_pakaian_pengantin"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -231,7 +231,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_pakaian_formal"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -242,7 +242,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_pakaian_pesta"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -253,7 +253,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_pakaian_upacara"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -264,7 +264,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_batik"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -275,7 +275,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_tenun"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -286,7 +286,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_songket"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -297,7 +297,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_kebaya"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -308,7 +308,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_fashion_etnik"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
@@ -319,12 +319,21 @@
                     android:layout_height="wrap_content"
                     android:text="@string/cat_aksesoris"
                     android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/white"
+                    app:chipBackgroundColor="@color/dark_pine"
                     app:chipStrokeColor="@color/beige_dark"
                     app:chipStrokeWidth="1dp" />
 
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
+
+        <!-- Skeleton Shimmer Loading State -->
+        <include
+            android:id="@+id/layoutSkeletonHome"
+            layout="@layout/layout_skeleton_product_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone" />
 
         <!-- Loading Indicator -->
         <com.google.android.material.progressindicator.CircularProgressIndicator
@@ -345,7 +354,7 @@
             android:layout_marginHorizontal="18dp"
             android:layout_marginTop="20dp"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/white"
+            app:cardBackgroundColor="@color/dark_pine"
             app:cardCornerRadius="16dp"
             app:strokeColor="@color/error_red"
             app:strokeWidth="1dp">
@@ -373,7 +382,7 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/btn_retry"
                     android:textAllCaps="false"
-                    app:backgroundTint="@color/dark_brown"
+                    app:backgroundTint="@color/forest_moss"
                     app:cornerRadius="12dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -386,7 +395,7 @@
             android:layout_marginHorizontal="18dp"
             android:layout_marginTop="20dp"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/white"
+            app:cardBackgroundColor="@color/dark_pine"
             app:cardCornerRadius="16dp"
             app:strokeColor="@color/beige"
             app:strokeWidth="1dp">
@@ -430,7 +439,7 @@
                     android:layout_marginTop="14dp"
                     android:text="@string/btn_add_product"
                     android:textAllCaps="false"
-                    app:backgroundTint="@color/terracotta"
+                    app:backgroundTint="@color/forest_moss"
                     app:cornerRadius="12dp"
                     app:icon="@drawable/ic_add" />
             </LinearLayout>

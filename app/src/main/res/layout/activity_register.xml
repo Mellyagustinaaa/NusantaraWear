@@ -43,7 +43,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            app:cardBackgroundColor="@color/white"
+            app:cardBackgroundColor="@color/dark_pine"
             app:cardCornerRadius="20dp"
             app:cardElevation="3dp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -75,6 +75,56 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/role_register_label"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/toggleRoleRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRoleBuyerRegister"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:text="@string/role_buyer"
+                        android:textAllCaps="false"
+                        android:textColor="@color/role_toggle_text"
+                        app:backgroundTint="@color/role_toggle_bg"
+                        app:strokeColor="@color/sage_olive" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRoleSellerRegister"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1"
+                        android:text="@string/role_seller"
+                        android:textAllCaps="false"
+                        android:textColor="@color/role_toggle_text"
+                        app:backgroundTint="@color/role_toggle_bg"
+                        app:strokeColor="@color/sage_olive" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <TextView
+                    android:id="@+id/tvRoleDescRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/role_buyer_desc"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardRegisterError"
                     android:layout_width="match_parent"
@@ -98,7 +148,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilFullName"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NusantaraWear.TextInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -121,7 +171,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilEmailRegister"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NusantaraWear.TextInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -144,7 +194,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilPasswordRegister"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NusantaraWear.TextInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -169,7 +219,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilConfirmPassword"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.NusantaraWear.TextInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -205,7 +255,7 @@
                         android:textColor="@color/white"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/terracotta"
+                        app:backgroundTint="@color/forest_moss"
                         app:cornerRadius="14dp" />
 
                     <com.google.android.material.progressindicator.CircularProgressIndicator

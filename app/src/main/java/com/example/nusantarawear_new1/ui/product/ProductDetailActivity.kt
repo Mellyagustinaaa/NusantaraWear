@@ -13,7 +13,9 @@ import com.example.nusantarawear_new1.data.model.Product
 import com.example.nusantarawear_new1.databinding.ActivityProductDetailBinding
 import com.example.nusantarawear_new1.utils.Constants
 import com.example.nusantarawear_new1.utils.FormatUtils
+import com.example.nusantarawear_new1.utils.MicroInteractions
 import com.example.nusantarawear_new1.utils.NetworkUtils
+import com.example.nusantarawear_new1.utils.SessionManager
 import com.example.nusantarawear_new1.utils.UiState
 import com.example.nusantarawear_new1.viewmodel.ProductViewModel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -24,6 +26,8 @@ class ProductDetailActivity : AppCompatActivity() {
     private val productViewModel: ProductViewModel by viewModels()
 
     private var currentProduct: Product? = null
+    private val isSeller: Boolean
+        get() = SessionManager.isSeller()
 
     private val editProductLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -41,9 +45,35 @@ class ProductDetailActivity : AppCompatActivity() {
         binding = ActivityProductDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        applyRoleBasedActionBar()
         loadInitialProduct()
         setupClickListeners()
+        setupMicroInteractions()
         observeViewModel()
+    }
+
+    private fun applyRoleBasedActionBar() {
+        if (isSeller) {
+            binding.btnDetailEdit.visibility = View.VISIBLE
+            binding.btnDetailDelete.visibility = View.VISIBLE
+            binding.btnDetailFavorite.visibility = View.GONE
+            binding.btnDetailBuy.visibility = View.GONE
+        } else {
+            binding.btnDetailEdit.visibility = View.GONE
+            binding.btnDetailDelete.visibility = View.GONE
+            binding.btnDetailFavorite.visibility = View.VISIBLE
+            binding.btnDetailBuy.visibility = View.VISIBLE
+        }
+    }
+
+    private fun setupMicroInteractions() {
+        MicroInteractions.applyButtonPressAnimation(
+            binding.btnDetailBack,
+            binding.btnDetailEdit,
+            binding.btnDetailDelete,
+            binding.btnDetailFavorite,
+            binding.btnDetailBuy
+        )
     }
 
     private fun loadInitialProduct() {
@@ -72,6 +102,8 @@ class ProductDetailActivity : AppCompatActivity() {
                 updatedAt = updatedAt
             )
             renderProduct(initialProduct)
+        } else if (productId.isNotBlank()) {
+            showDetailSkeleton(true)
         }
 
         if (productId.isNotBlank() && NetworkUtils.isNetworkAvailable(this)) {
@@ -79,8 +111,21 @@ class ProductDetailActivity : AppCompatActivity() {
         }
     }
 
+    private fun showDetailSkeleton(show: Boolean) {
+        if (show) {
+            binding.scrollDetailContent.visibility = View.GONE
+            binding.layoutSkeletonDetail.shimmerDetailRoot.visibility = View.VISIBLE
+            binding.layoutSkeletonDetail.shimmerDetailRoot.startShimmer()
+        } else {
+            binding.layoutSkeletonDetail.shimmerDetailRoot.stopShimmer()
+            binding.layoutSkeletonDetail.shimmerDetailRoot.visibility = View.GONE
+            MicroInteractions.fadeInContent(binding.scrollDetailContent)
+        }
+    }
+
     private fun renderProduct(product: Product) {
         currentProduct = product
+        showDetailSkeleton(false)
         val origin = product.resolvedAsalDaerah
         binding.tvDetailName.text = product.namaProduk
         binding.tvDetailCategory.text = product.kategori
@@ -95,6 +140,12 @@ class ProductDetailActivity : AppCompatActivity() {
 
         val timestamp = if (product.updatedAt > 0L) product.updatedAt else product.createdAt
         binding.tvDetailMetadata.text = "ID: ${product.id}  •  Asal: $origin\nDiperbarui: ${FormatUtils.formatDate(timestamp)}"
+
+        if (!isSeller) {
+            updateFavoriteButtonUi(product.id)
+            binding.btnDetailBuy.isEnabled = product.stok > 0
+            binding.btnDetailBuy.text = if (product.stok > 0) getString(R.string.btn_buy_now) else "Stok Habis"
+        }
 
         val placeholderRes = FormatUtils.getCategoryPlaceholderRes(
             product.kategori,
@@ -113,6 +164,15 @@ class ProductDetailActivity : AppCompatActivity() {
         }
     }
 
+    private fun updateFavoriteButtonUi(productId: String) {
+        val isFav = SessionManager.isFavorite(productId)
+        binding.btnDetailFavorite.text = if (isFav) {
+            getString(R.string.btn_favorited)
+        } else {
+            getString(R.string.btn_favorite)
+        }
+    }
+
     private fun setupClickListeners() {
         binding.btnBackDetail.setOnClickListener {
             finish()
@@ -126,9 +186,56 @@ class ProductDetailActivity : AppCompatActivity() {
         binding.btnDetailDelete.setOnClickListener {
             confirmDeleteProduct()
         }
+        binding.btnDetailFavorite.setOnClickListener {
+            val product = currentProduct ?: return@setOnClickListener
+            val added = SessionManager.toggleFavorite(product.id)
+            updateFavoriteButtonUi(product.id)
+            val msg = if (added) {
+                "\"${product.namaProduk}\" ditambahkan ke Favorit."
+            } else {
+                "\"${product.namaProduk}\" dihapus dari Favorit."
+            }
+            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+        }
+        binding.btnDetailBuy.setOnClickListener {
+            showBuyerOrderDialog()
+        }
+    }
+
+    private fun showBuyerOrderDialog() {
+        val product = currentProduct ?: return
+        if (product.stok <= 0) {
+            Toast.makeText(this, "Maaf, stok produk sedang habis.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Konfirmasi Pesanan")
+            .setMessage(
+                "Produk: ${product.namaProduk}\n" +
+                    "Harga: ${FormatUtils.formatRupiah(product.harga)}\n" +
+                    "Asal Daerah: ${product.resolvedAsalDaerah}\n\n" +
+                    "Tambahkan produk ini ke keranjang pesanan Anda?"
+            )
+            .setPositiveButton("Pesan Sekarang") { _, _ ->
+                val buyerName = SessionManager.getCurrentUser()?.nama?.ifBlank { "Pembeli" } ?: "Pembeli"
+                val timestamp = FormatUtils.formatDate(System.currentTimeMillis())
+                val summary = "$timestamp • ${product.namaProduk} (${FormatUtils.formatRupiah(product.harga)}) — $buyerName"
+                SessionManager.recordOrder(summary)
+                Toast.makeText(
+                    this,
+                    "Pesanan untuk \"${product.namaProduk}\" berhasil dicatat!",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
     }
 
     private fun openEditScreen() {
+        if (!isSeller) {
+            Toast.makeText(this, getString(R.string.access_denied_seller_only), Toast.LENGTH_LONG).show()
+            return
+        }
         val product = currentProduct ?: return
         val intent = Intent(this, EditProductActivity::class.java).apply {
             putExtra(Constants.EXTRA_PRODUCT_ID, product.id)
@@ -145,6 +252,10 @@ class ProductDetailActivity : AppCompatActivity() {
     }
 
     private fun confirmDeleteProduct() {
+        if (!isSeller) {
+            Toast.makeText(this, getString(R.string.access_denied_seller_only), Toast.LENGTH_LONG).show()
+            return
+        }
         val product = currentProduct ?: return
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.delete_confirm_title))
@@ -169,7 +280,7 @@ class ProductDetailActivity : AppCompatActivity() {
             when (state) {
                 is UiState.Loading -> {
                     if (currentProduct == null) {
-                        binding.progressDetail.visibility = View.VISIBLE
+                        showDetailSkeleton(true)
                     }
                 }
                 is UiState.Success -> {
@@ -178,6 +289,7 @@ class ProductDetailActivity : AppCompatActivity() {
                 }
                 is UiState.Error -> {
                     binding.progressDetail.visibility = View.GONE
+                    showDetailSkeleton(false)
                     if (currentProduct == null) {
                         Toast.makeText(this, state.message, Toast.LENGTH_LONG).show()
                     }
@@ -211,5 +323,11 @@ class ProductDetailActivity : AppCompatActivity() {
             }
         }
     }
-}
 
+    override fun onDestroy() {
+        if (::binding.isInitialized) {
+            binding.layoutSkeletonDetail.shimmerDetailRoot.stopShimmer()
+        }
+        super.onDestroy()
+    }
+}

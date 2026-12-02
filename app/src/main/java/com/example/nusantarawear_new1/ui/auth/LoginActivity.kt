@@ -9,7 +9,10 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.example.nusantarawear_new1.MainActivity
+import com.example.nusantarawear_new1.R
+import com.example.nusantarawear_new1.data.model.UserRole
 import com.example.nusantarawear_new1.databinding.ActivityLoginBinding
+import com.example.nusantarawear_new1.utils.MicroInteractions
 import com.example.nusantarawear_new1.utils.NetworkUtils
 import com.example.nusantarawear_new1.utils.UiState
 import com.example.nusantarawear_new1.viewmodel.AuthViewModel
@@ -18,11 +21,12 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private val authViewModel: AuthViewModel by viewModels()
+    private var selectedRole: UserRole = UserRole.BUYER
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Pertahankan sesi login meskipun aplikasi ditutup
+        // Pertahankan sesi login & peran meskipun aplikasi ditutup
         if (authViewModel.isUserLoggedIn()) {
             navigateToMain()
             return
@@ -31,9 +35,34 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupRoleToggle()
         setupInputListeners()
         setupClickListeners()
+        setupMicroInteractions()
         observeAuthState()
+    }
+
+    private fun setupRoleToggle() {
+        binding.toggleRole.check(R.id.btnRoleBuyer)
+        binding.toggleRole.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) {
+                selectedRole = if (checkedId == R.id.btnRoleSeller) {
+                    UserRole.SELLER
+                } else {
+                    UserRole.BUYER
+                }
+                binding.cardAuthError.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun setupMicroInteractions() {
+        MicroInteractions.applyButtonPressAnimation(
+            binding.btnLogin,
+            binding.btnGoToRegister,
+            binding.btnRoleBuyer,
+            binding.btnRoleSeller
+        )
     }
 
     private fun setupInputListeners() {
@@ -90,7 +119,7 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        authViewModel.login(email, password)
+        authViewModel.login(email, password, selectedRole)
     }
 
     private fun observeAuthState() {
@@ -107,7 +136,7 @@ class LoginActivity : AppCompatActivity() {
                     setLoading(false)
                     Toast.makeText(
                         this,
-                        "Selamat datang kembali, ${state.data.nama}!",
+                        "Selamat datang, ${state.data.nama} (${state.data.userRole.label})!",
                         Toast.LENGTH_SHORT
                     ).show()
                     authViewModel.resetAuthState()
@@ -124,10 +153,13 @@ class LoginActivity : AppCompatActivity() {
     private fun setLoading(isLoading: Boolean) {
         binding.progressLogin.visibility = if (isLoading) View.VISIBLE else View.GONE
         binding.btnLogin.isEnabled = !isLoading
-        binding.btnLogin.text = if (isLoading) "" else "Masuk"
+        binding.btnLogin.animate().alpha(if (isLoading) 0.72f else 1f).setDuration(150L).start()
+        binding.btnLogin.text = if (isLoading) "" else getString(R.string.btn_login)
         binding.btnGoToRegister.isEnabled = !isLoading
         binding.etEmail.isEnabled = !isLoading
         binding.etPassword.isEnabled = !isLoading
+        binding.btnRoleBuyer.isEnabled = !isLoading
+        binding.btnRoleSeller.isEnabled = !isLoading
     }
 
     private fun showError(message: String) {
@@ -143,4 +175,3 @@ class LoginActivity : AppCompatActivity() {
         finish()
     }
 }
-

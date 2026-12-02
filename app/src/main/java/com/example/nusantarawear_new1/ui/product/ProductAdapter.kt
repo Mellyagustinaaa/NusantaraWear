@@ -1,6 +1,7 @@
 package com.example.nusantarawear_new1.ui.product
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -10,9 +11,12 @@ import com.example.nusantarawear_new1.data.model.Product
 import com.example.nusantarawear_new1.databinding.ItemProductBinding
 import com.example.nusantarawear_new1.databinding.ItemProductHorizontalBinding
 import com.example.nusantarawear_new1.utils.FormatUtils
+import com.example.nusantarawear_new1.utils.MicroInteractions
+import com.example.nusantarawear_new1.utils.SessionManager
 
 class ProductAdapter(
     private val isHorizontal: Boolean = false,
+    private val isSeller: Boolean = SessionManager.isSeller(),
     private val onItemClick: (Product) -> Unit,
     private val onEditClick: ((Product) -> Unit)? = null,
     private val onDeleteClick: ((Product) -> Unit)? = null
@@ -26,9 +30,12 @@ class ProductAdapter(
         val inflater = LayoutInflater.from(parent.context)
         return if (viewType == VIEW_TYPE_HORIZONTAL) {
             val binding = ItemProductHorizontalBinding.inflate(inflater, parent, false)
+            MicroInteractions.applyCardTouchFeedback(binding.cardProductHorizontal)
             HorizontalProductViewHolder(binding)
         } else {
             val binding = ItemProductBinding.inflate(inflater, parent, false)
+            MicroInteractions.applyCardTouchFeedback(binding.cardProductItem)
+            MicroInteractions.applyButtonPressAnimation(binding.btnItemEdit, binding.btnItemDelete)
             GridProductViewHolder(binding)
         }
     }
@@ -72,6 +79,11 @@ class ProductAdapter(
             } else {
                 binding.ivProductImage.setImageResource(placeholderRes)
             }
+
+            // RBAC: Sembunyikan tombol Ubah & Hapus jika pengguna adalah Pembeli
+            val actionsVisibility = if (isSeller) View.VISIBLE else View.GONE
+            binding.dividerItemActions.visibility = actionsVisibility
+            binding.layoutItemActions.visibility = actionsVisibility
 
             binding.cardProductItem.setOnClickListener {
                 onItemClick(product)
@@ -138,4 +150,3 @@ class ProductAdapter(
         private const val VIEW_TYPE_HORIZONTAL = 1
     }
 }
-

@@ -11,7 +11,7 @@
         android:id="@+id/headerContainerProduct"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/dark_pine"
         android:elevation="2dp"
         android:orientation="vertical"
         android:paddingHorizontal="18dp"
@@ -210,6 +210,18 @@
         app:layout_constraintTop_toBottomOf="@id/headerContainerProduct"
         tools:listitem="@layout/item_product" />
 
+    <!-- Skeleton Shimmer Loading State -->
+    <include
+        android:id="@+id/layoutSkeletonProduct"
+        layout="@layout/layout_skeleton_product_grid"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerContainerProduct" />
+
     <!-- Loading State -->
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/progressBarProduct"
@@ -230,7 +242,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"
         android:visibility="gone"
-        app:cardBackgroundColor="@color/white"
+        app:cardBackgroundColor="@color/dark_pine"
         app:cardCornerRadius="18dp"
         app:cardElevation="2dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -284,7 +296,7 @@
                 android:textAllCaps="false"
                 android:textColor="@color/dark_brown"
                 app:cornerRadius="12dp"
-                app:strokeColor="@color/dark_brown" />
+                app:strokeColor="@color/sage_olive" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -295,7 +307,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"
         android:visibility="gone"
-        app:cardBackgroundColor="@color/white"
+        app:cardBackgroundColor="@color/dark_pine"
         app:cardCornerRadius="18dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -327,7 +339,7 @@
                 android:layout_marginTop="12dp"
                 android:text="@string/btn_retry"
                 android:textAllCaps="false"
-                app:backgroundTint="@color/dark_brown"
+                app:backgroundTint="@color/forest_moss"
                 app:cornerRadius="12dp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -340,7 +352,7 @@
         android:layout_margin="18dp"
         android:text="@string/btn_add_product"
         android:textColor="@color/white"
-        app:backgroundTint="@color/dark_brown"
+        app:backgroundTint="@color/forest_moss"
         app:icon="@drawable/ic_add"
         app:iconTint="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"

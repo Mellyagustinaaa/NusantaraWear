@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.nusantarawear_new1.data.model.User
+import com.example.nusantarawear_new1.data.model.UserRole
 import com.example.nusantarawear_new1.data.repository.AuthRepository
 import com.example.nusantarawear_new1.utils.UiState
 import kotlinx.coroutines.launch
@@ -23,10 +24,18 @@ class AuthViewModel(
         return repository.isUserLoggedIn()
     }
 
-    fun register(nama: String, email: String, password: String) {
+    fun getCurrentRole(): UserRole {
+        return repository.getCurrentRole()
+    }
+
+    fun isSeller(): Boolean {
+        return repository.isSeller()
+    }
+
+    fun register(nama: String, email: String, password: String, role: UserRole = UserRole.BUYER) {
         _authState.value = UiState.Loading
         viewModelScope.launch {
-            val result = repository.register(nama, email, password)
+            val result = repository.register(nama, email, password, role)
             result.fold(
                 onSuccess = { user ->
                     _authState.value = UiState.Success(user)
@@ -41,10 +50,10 @@ class AuthViewModel(
         }
     }
 
-    fun login(email: String, password: String) {
+    fun login(email: String, password: String, selectedRole: UserRole = UserRole.BUYER) {
         _authState.value = UiState.Loading
         viewModelScope.launch {
-            val result = repository.login(email, password)
+            val result = repository.login(email, password, selectedRole)
             result.fold(
                 onSuccess = { user ->
                     _authState.value = UiState.Success(user)
@@ -86,4 +95,3 @@ class AuthViewModel(
         _authState.value = UiState.Idle
     }
 }
-

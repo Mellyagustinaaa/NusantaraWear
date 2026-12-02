@@ -68,7 +68,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="center"
-                    android:textColor="@color/beige"
+                    android:textColor="@color/warm_stone"
                     android:textSize="13sp"
                     tools:text="pengguna@nusantarawear.id" />
 
@@ -89,11 +89,12 @@
                         android:src="@drawable/ic_verified" />
 
                     <TextView
+                        android:id="@+id/tvProfileRoleBadge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:text="@string/profile_verified_badge"
-                        android:textColor="@color/dark_brown"
+                        android:textColor="@color/warm_stone"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -105,7 +106,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            app:cardBackgroundColor="@color/white"
+            app:cardBackgroundColor="@color/dark_pine"
             app:cardCornerRadius="18dp"
             app:cardElevation="2dp"
             app:strokeColor="@color/beige"
@@ -147,6 +148,25 @@
                     android:layout_marginTop="2dp"
                     android:text="@string/placeholder_dash"
                     android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Row: Peran Akun -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/profile_label_role"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvInfoRole"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/role_buyer"
+                    android:textColor="@color/warm_stone"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -232,7 +252,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/white"
+            app:cardBackgroundColor="@color/dark_pine"
             app:cardCornerRadius="18dp"
             app:cardElevation="1dp"
             app:strokeColor="@color/beige"
@@ -278,6 +298,42 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Role-Based Quick Action Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRolePrimaryAction"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Pesanan &amp; Favorit"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/forest_moss"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSellerAddProduct"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/btn_add_product"
+                android:textAllCaps="false"
+                android:textColor="@color/warm_stone"
+                android:textSize="13sp"
+                android:visibility="gone"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/sage_olive" />
+        </LinearLayout>
+
         <!-- Logout Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
@@ -290,7 +346,7 @@
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:backgroundTint="@color/error_red"
+            app:backgroundTint="@color/error_bg"
             app:cornerRadius="14dp"
             app:icon="@drawable/ic_logout"
             app:iconGravity="textStart"

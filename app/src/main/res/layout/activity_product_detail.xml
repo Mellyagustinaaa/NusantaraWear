@@ -12,7 +12,7 @@
         android:id="@+id/toolbarDetail"
         android:layout_width="0dp"
         android:layout_height="58dp"
-        android:background="@color/white"
+        android:background="@color/dark_pine"
         android:elevation="1dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -44,6 +44,7 @@
 
     <!-- Scrollable Detail Content -->
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollDetailContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
@@ -64,7 +65,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="280dp"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/dark_pine"
                 app:cardCornerRadius="22dp"
                 app:cardElevation="1dp"
                 app:strokeWidth="0dp">
@@ -83,7 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/white"
+                app:cardBackgroundColor="@color/dark_pine"
                 app:cardCornerRadius="22dp"
                 app:cardElevation="1dp"
                 app:strokeColor="@color/divider_color"
@@ -215,7 +216,7 @@
         android:id="@+id/bottomActionBarDetail"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/dark_pine"
         android:elevation="6dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -257,7 +258,7 @@
             android:textColor="@color/white"
             android:textSize="13sp"
             android:textStyle="bold"
-            app:backgroundTint="@color/dark_brown"
+            app:backgroundTint="@color/forest_moss"
             app:cornerRadius="12dp"
             app:icon="@drawable/ic_edit"
             app:iconGravity="textStart"
@@ -288,7 +289,57 @@
             app:iconPadding="6dp"
             app:iconSize="16dp"
             app:iconTint="@color/error_red" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDetailFavorite"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="0.95"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="10dp"
+            android:singleLine="true"
+            android:text="@string/btn_favorite"
+            android:textAllCaps="false"
+            android:textColor="@color/warm_stone"
+            android:textSize="13sp"
+            android:visibility="gone"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/sage_olive" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDetailBuy"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1.25"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="10dp"
+            android:singleLine="true"
+            android:text="@string/btn_buy_now"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@color/forest_moss"
+            app:cornerRadius="12dp" />
     </LinearLayout>
+
+    <!-- Skeleton Shimmer Loading State -->
+    <include
+        android:id="@+id/layoutSkeletonDetail"
+        layout="@layout/layout_skeleton_product_detail"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomActionBarDetail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarDetail" />
 
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/progressDetail"

@@ -8,7 +8,7 @@
     android:layout_margin="6dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/white"
+    app:cardBackgroundColor="@color/dark_pine"
     app:cardCornerRadius="18dp"
     app:cardElevation="1dp"
     app:strokeColor="@color/divider_color"
@@ -93,12 +93,14 @@
                 tools:text="Jawa Tengah • Stok: 12" />
 
             <View
+                android:id="@+id/dividerItemActions"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="10dp"
                 android:background="@color/divider_color" />
 
             <LinearLayout
+                android:id="@+id/layoutItemActions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"

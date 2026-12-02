@@ -1,7 +1,9 @@
 package com.example.nusantarawear_new1.data.repository
 
 import com.example.nusantarawear_new1.data.model.User
+import com.example.nusantarawear_new1.data.model.UserRole
 import com.example.nusantarawear_new1.utils.Constants
+import com.example.nusantarawear_new1.utils.SessionManager
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
@@ -29,14 +31,25 @@ class AuthRepository {
         }
 
     fun isUserLoggedIn(): Boolean {
-        return auth?.currentUser != null || demoUserSession != null
+        return auth?.currentUser != null || SessionManager.isLoggedIn()
     }
 
     fun getCurrentUserUid(): String? {
-        return auth?.currentUser?.uid ?: demoUserSession?.uid
+        return auth?.currentUser?.uid ?: SessionManager.getCurrentUid()
     }
 
-    suspend fun register(nama: String, email: String, password: String): Result<User> {
+    fun getCurrentRole(): UserRole {
+        return SessionManager.getCurrentRole()
+    }
+
+    fun isSeller(): Boolean = SessionManager.isSeller()
+
+    suspend fun register(
+        nama: String,
+        email: String,
+        password: String,
+        role: UserRole = UserRole.BUYER
+    ): Result<User> {
         val firebaseAuth = auth
         val db = firestore
 
@@ -45,9 +58,10 @@ class AuthRepository {
                 uid = "demo_user_${System.currentTimeMillis()}",
                 nama = nama.trim(),
                 email = email.trim(),
+                role = role.code,
                 createdAt = System.currentTimeMillis()
             )
-            demoUserSession = demoUser
+            SessionManager.saveSession(demoUser)
             return Result.success(demoUser)
         }
 
@@ -66,6 +80,7 @@ class AuthRepository {
                 uid = firebaseUser.uid,
                 nama = nama.trim(),
                 email = email.trim(),
+                role = role.code,
                 createdAt = System.currentTimeMillis()
             )
 
@@ -74,13 +89,18 @@ class AuthRepository {
                 .set(newUser.toMap())
                 .await()
 
+            SessionManager.saveSession(newUser)
             Result.success(newUser)
         } catch (e: Exception) {
             Result.failure(Exception(mapAuthExceptionMessage(e)))
         }
     }
 
-    suspend fun login(email: String, password: String): Result<User> {
+    suspend fun login(
+        email: String,
+        password: String,
+        selectedRole: UserRole = UserRole.BUYER
+    ): Result<User> {
         val firebaseAuth = auth
         val db = firestore
 
@@ -89,13 +109,14 @@ class AuthRepository {
                 .replace(".", " ")
                 .split(" ")
                 .joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
-            val demoUser = demoUserSession ?: User(
+            val demoUser = User(
                 uid = "demo_user_${System.currentTimeMillis()}",
                 nama = nameFromEmail.ifBlank { "Pengguna NusantaraWear" },
                 email = email.trim(),
+                role = selectedRole.code,
                 createdAt = System.currentTimeMillis()
             )
-            demoUserSession = demoUser
+            SessionManager.saveSession(demoUser)
             return Result.success(demoUser)
         }
 
@@ -110,22 +131,51 @@ class AuthRepository {
                     .document(firebaseUser.uid)
                     .get()
                     .await()
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 null
             }
 
             val user = if (userDoc != null && userDoc.exists()) {
-                User.fromDocument(userDoc) ?: User(
-                    uid = firebaseUser.uid,
-                    nama = firebaseUser.displayName ?: email.substringBefore("@"),
-                    email = firebaseUser.email ?: email.trim(),
-                    createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
-                )
+                val storedRoleStr = userDoc.getString("role")
+                val parsed = User.fromDocument(userDoc)
+                if (parsed != null) {
+                    if (storedRoleStr.isNullOrBlank()) {
+                        // Akun lama belum memiliki field role: simpan peran yang dipilih
+                        val updatedUser = parsed.copy(role = selectedRole.code)
+                        try {
+                            db.collection(Constants.COLLECTION_USERS)
+                                .document(firebaseUser.uid)
+                                .set(updatedUser.toMap())
+                                .await()
+                        } catch (_: Exception) {
+                        }
+                        updatedUser
+                    } else if (parsed.userRole != selectedRole) {
+                        // Validasi ketat peran: blokir jika akun terdaftar dengan peran berbeda
+                        firebaseAuth.signOut()
+                        return Result.failure(
+                            IllegalStateException(
+                                "Akun ini terdaftar sebagai ${parsed.userRole.label}. Silakan pilih peran \"${parsed.userRole.label}\" untuk masuk."
+                            )
+                        )
+                    } else {
+                        parsed
+                    }
+                } else {
+                    User(
+                        uid = firebaseUser.uid,
+                        nama = firebaseUser.displayName ?: email.substringBefore("@"),
+                        email = firebaseUser.email ?: email.trim(),
+                        role = selectedRole.code,
+                        createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
+                    )
+                }
             } else {
                 val fallbackUser = User(
                     uid = firebaseUser.uid,
                     nama = firebaseUser.displayName?.takeIf { it.isNotBlank() } ?: email.substringBefore("@"),
                     email = firebaseUser.email ?: email.trim(),
+                    role = selectedRole.code,
                     createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
                 )
                 try {
@@ -138,6 +188,7 @@ class AuthRepository {
                 fallbackUser
             }
 
+            SessionManager.saveSession(user)
             Result.success(user)
         } catch (e: Exception) {
             Result.failure(Exception(mapAuthExceptionMessage(e)))
@@ -147,18 +198,25 @@ class AuthRepository {
     suspend fun getCurrentUserProfile(): Result<User> {
         val firebaseAuth = auth
         if (firebaseAuth == null) {
-            val user = demoUserSession ?: User(
+            val cached = SessionManager.getCurrentUser() ?: User(
                 uid = "demo_user_local",
                 nama = "Pengguna NusantaraWear",
                 email = "demo@nusantarawear.id",
+                role = SessionManager.getCurrentRole().code,
                 createdAt = System.currentTimeMillis()
             )
-            return Result.success(user)
+            return Result.success(cached)
         }
 
-        val firebaseUser = firebaseAuth.currentUser ?: return Result.failure(
-            IllegalStateException("Pengguna belum masuk.")
-        )
+        val firebaseUser = firebaseAuth.currentUser
+        if (firebaseUser == null) {
+            val cached = SessionManager.getCurrentUser()
+            return if (cached != null) {
+                Result.success(cached)
+            } else {
+                Result.failure(IllegalStateException("Pengguna belum masuk."))
+            }
+        }
         val db = firestore
 
         return try {
@@ -167,8 +225,14 @@ class AuthRepository {
                 ?.get()
                 ?.await()
 
+            val cachedRole = SessionManager.getCurrentRole()
             val user = if (doc != null && doc.exists()) {
-                User.fromDocument(doc)
+                val parsed = User.fromDocument(doc)
+                if (parsed != null && doc.getString("role").isNullOrBlank()) {
+                    parsed.copy(role = cachedRole.code)
+                } else {
+                    parsed
+                }
             } else {
                 null
             } ?: User(
@@ -177,17 +241,20 @@ class AuthRepository {
                     ?: firebaseUser.email?.substringBefore("@")
                     ?: "Pengguna NusantaraWear",
                 email = firebaseUser.email ?: "-",
+                role = cachedRole.code,
                 createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
             )
 
+            SessionManager.saveSession(user)
             Result.success(user)
-        } catch (e: Exception) {
-            val fallback = User(
+        } catch (_: Exception) {
+            val fallback = SessionManager.getCurrentUser() ?: User(
                 uid = firebaseUser.uid,
                 nama = firebaseUser.displayName?.takeIf { it.isNotBlank() }
                     ?: firebaseUser.email?.substringBefore("@")
                     ?: "Pengguna NusantaraWear",
                 email = firebaseUser.email ?: "-",
+                role = SessionManager.getCurrentRole().code,
                 createdAt = firebaseUser.metadata?.creationTimestamp ?: System.currentTimeMillis()
             )
             Result.success(fallback)
@@ -196,7 +263,7 @@ class AuthRepository {
 
     fun logout() {
         auth?.signOut()
-        demoUserSession = null
+        SessionManager.clearSession()
     }
 
     private fun mapAuthExceptionMessage(e: Exception): String {
@@ -224,9 +291,5 @@ class AuthRepository {
                 }
             }
         }
-    }
-
-    companion object {
-        private var demoUserSession: User? = null
     }
 }

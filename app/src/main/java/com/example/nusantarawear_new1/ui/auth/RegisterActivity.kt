@@ -9,7 +9,10 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.example.nusantarawear_new1.MainActivity
+import com.example.nusantarawear_new1.R
+import com.example.nusantarawear_new1.data.model.UserRole
 import com.example.nusantarawear_new1.databinding.ActivityRegisterBinding
+import com.example.nusantarawear_new1.utils.MicroInteractions
 import com.example.nusantarawear_new1.utils.NetworkUtils
 import com.example.nusantarawear_new1.utils.UiState
 import com.example.nusantarawear_new1.viewmodel.AuthViewModel
@@ -18,15 +21,43 @@ class RegisterActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegisterBinding
     private val authViewModel: AuthViewModel by viewModels()
+    private var selectedRole: UserRole = UserRole.BUYER
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupRoleToggle()
         setupInputListeners()
         setupClickListeners()
+        setupMicroInteractions()
         observeAuthState()
+    }
+
+    private fun setupRoleToggle() {
+        binding.toggleRoleRegister.check(R.id.btnRoleBuyerRegister)
+        binding.toggleRoleRegister.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) {
+                selectedRole = if (checkedId == R.id.btnRoleSellerRegister) {
+                    binding.tvRoleDescRegister.text = getString(R.string.role_seller_desc)
+                    UserRole.SELLER
+                } else {
+                    binding.tvRoleDescRegister.text = getString(R.string.role_buyer_desc)
+                    UserRole.BUYER
+                }
+                binding.cardRegisterError.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun setupMicroInteractions() {
+        MicroInteractions.applyButtonPressAnimation(
+            binding.btnRegister,
+            binding.btnGoToLogin,
+            binding.btnRoleBuyerRegister,
+            binding.btnRoleSellerRegister
+        )
     }
 
     private fun setupInputListeners() {
@@ -108,7 +139,7 @@ class RegisterActivity : AppCompatActivity() {
             return
         }
 
-        authViewModel.register(fullName, email, password)
+        authViewModel.register(fullName, email, password, selectedRole)
     }
 
     private fun observeAuthState() {
@@ -125,7 +156,7 @@ class RegisterActivity : AppCompatActivity() {
                     setLoading(false)
                     Toast.makeText(
                         this,
-                        "Pendaftaran berhasil! Selamat datang di NusantaraWear, ${state.data.nama}.",
+                        "Pendaftaran sebagai ${state.data.userRole.label} berhasil! Selamat datang, ${state.data.nama}.",
                         Toast.LENGTH_SHORT
                     ).show()
                     authViewModel.resetAuthState()
@@ -146,12 +177,15 @@ class RegisterActivity : AppCompatActivity() {
     private fun setLoading(isLoading: Boolean) {
         binding.progressRegister.visibility = if (isLoading) View.VISIBLE else View.GONE
         binding.btnRegister.isEnabled = !isLoading
-        binding.btnRegister.text = if (isLoading) "" else "Daftar Sekarang"
+        binding.btnRegister.animate().alpha(if (isLoading) 0.72f else 1f).setDuration(150L).start()
+        binding.btnRegister.text = if (isLoading) "" else getString(R.string.btn_register)
         binding.btnGoToLogin.isEnabled = !isLoading
         binding.etFullName.isEnabled = !isLoading
         binding.etEmailRegister.isEnabled = !isLoading
         binding.etPasswordRegister.isEnabled = !isLoading
         binding.etConfirmPassword.isEnabled = !isLoading
+        binding.btnRoleBuyerRegister.isEnabled = !isLoading
+        binding.btnRoleSellerRegister.isEnabled = !isLoading
     }
 
     private fun showError(message: String) {
@@ -159,4 +193,3 @@ class RegisterActivity : AppCompatActivity() {
         binding.cardRegisterError.visibility = View.VISIBLE
     }
 }
-
