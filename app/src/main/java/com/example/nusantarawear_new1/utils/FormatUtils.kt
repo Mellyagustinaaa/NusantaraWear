@@ -90,16 +90,11 @@ object FormatUtils {
         }
 
         return when (kategori.trim().lowercase(Locale.ROOT)) {
-            "pakaian pengantin" -> R.drawable.img_adat_bali
-            "pakaian formal" -> R.drawable.img_adat_jawa
-            "pakaian pesta" -> R.drawable.img_adat_bugis
-            "pakaian upacara" -> R.drawable.img_adat_batak
-            "batik" -> R.drawable.img_fashion_batik
-            "tenun" -> R.drawable.img_fashion_tenun
-            "songket" -> R.drawable.img_fashion_songket
-            "kebaya" -> R.drawable.img_fashion_kebaya
-            "fashion etnik" -> R.drawable.img_fashion_etnik
-            "aksesoris lokal" -> R.drawable.img_fashion_aksesoris
+            "sumatra", "sumatera" -> R.drawable.img_adat_aceh
+            "jawa" -> R.drawable.img_adat_jawa
+            "kalimantan" -> R.drawable.img_fashion_etnik
+            "sulawesi" -> R.drawable.img_adat_bugis
+            "papua" -> R.drawable.img_fashion_tenun
             else -> R.drawable.img_fashion_batik
         }
     }

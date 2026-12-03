@@ -41,9 +41,14 @@ class RegisterActivity : AppCompatActivity() {
             if (isChecked) {
                 selectedRole = if (checkedId == R.id.btnRoleSellerRegister) {
                     binding.tvRoleDescRegister.text = getString(R.string.role_seller_desc)
+                    binding.tilWhatsAppRegister.visibility = View.VISIBLE
+                    binding.tilAddressRegister.hint = getString(R.string.label_seller_address)
                     UserRole.SELLER
                 } else {
                     binding.tvRoleDescRegister.text = getString(R.string.role_buyer_desc)
+                    binding.tilWhatsAppRegister.visibility = View.GONE
+                    binding.tilWhatsAppRegister.error = null
+                    binding.tilAddressRegister.hint = getString(R.string.label_buyer_address)
                     UserRole.BUYER
                 }
                 binding.cardRegisterError.visibility = View.GONE
@@ -77,6 +82,14 @@ class RegisterActivity : AppCompatActivity() {
             binding.tilConfirmPassword.error = null
             binding.cardRegisterError.visibility = View.GONE
         }
+        binding.etWhatsAppRegister.doAfterTextChanged {
+            binding.tilWhatsAppRegister.error = null
+            binding.cardRegisterError.visibility = View.GONE
+        }
+        binding.etAddressRegister.doAfterTextChanged {
+            binding.tilAddressRegister.error = null
+            binding.cardRegisterError.visibility = View.GONE
+        }
     }
 
     private fun setupClickListeners() {
@@ -92,11 +105,15 @@ class RegisterActivity : AppCompatActivity() {
     private fun validateAndRegister() {
         val fullName = binding.etFullName.text?.toString()?.trim().orEmpty()
         val email = binding.etEmailRegister.text?.toString()?.trim().orEmpty()
+        val whatsapp = binding.etWhatsAppRegister.text?.toString()?.trim().orEmpty()
+        val alamat = binding.etAddressRegister.text?.toString()?.trim().orEmpty()
         val password = binding.etPasswordRegister.text?.toString().orEmpty()
         val confirmPassword = binding.etConfirmPassword.text?.toString().orEmpty()
 
         binding.tilFullName.error = null
         binding.tilEmailRegister.error = null
+        binding.tilWhatsAppRegister.error = null
+        binding.tilAddressRegister.error = null
         binding.tilPasswordRegister.error = null
         binding.tilConfirmPassword.error = null
         binding.cardRegisterError.visibility = View.GONE
@@ -113,6 +130,25 @@ class RegisterActivity : AppCompatActivity() {
             isValid = false
         } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.tilEmailRegister.error = "Format alamat email tidak valid"
+            isValid = false
+        }
+
+        if (selectedRole == UserRole.SELLER) {
+            if (whatsapp.isEmpty()) {
+                binding.tilWhatsAppRegister.error = "Nomor WhatsApp penjual wajib diisi"
+                isValid = false
+            } else if (!com.example.nusantarawear_new1.utils.WhatsAppHelper.isValid(whatsapp)) {
+                binding.tilWhatsAppRegister.error = "Format nomor WhatsApp Indonesia tidak valid (contoh: 081234567890)"
+                isValid = false
+            }
+        }
+
+        if (alamat.isEmpty()) {
+            binding.tilAddressRegister.error = if (selectedRole == UserRole.SELLER) {
+                "Alamat toko / penjual wajib diisi"
+            } else {
+                "Alamat pengiriman wajib diisi"
+            }
             isValid = false
         }
 
@@ -139,7 +175,7 @@ class RegisterActivity : AppCompatActivity() {
             return
         }
 
-        authViewModel.register(fullName, email, password, selectedRole)
+        authViewModel.register(fullName, email, password, selectedRole, whatsapp, alamat)
     }
 
     private fun observeAuthState() {

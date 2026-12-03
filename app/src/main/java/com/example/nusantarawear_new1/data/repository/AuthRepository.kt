@@ -48,10 +48,14 @@ class AuthRepository {
         nama: String,
         email: String,
         password: String,
-        role: UserRole = UserRole.BUYER
+        role: UserRole = UserRole.BUYER,
+        whatsapp: String = "",
+        alamat: String = ""
     ): Result<User> {
         val firebaseAuth = auth
         val db = firestore
+        val normalizedWa = com.example.nusantarawear_new1.utils.WhatsAppHelper.normalize(whatsapp).orEmpty()
+        val cleanAlamat = alamat.trim()
 
         if (firebaseAuth == null || db == null) {
             val demoUser = User(
@@ -59,6 +63,8 @@ class AuthRepository {
                 nama = nama.trim(),
                 email = email.trim(),
                 role = role.code,
+                whatsapp = normalizedWa,
+                alamat = cleanAlamat,
                 createdAt = System.currentTimeMillis()
             )
             SessionManager.saveSession(demoUser)
@@ -81,6 +87,8 @@ class AuthRepository {
                 nama = nama.trim(),
                 email = email.trim(),
                 role = role.code,
+                whatsapp = normalizedWa,
+                alamat = cleanAlamat,
                 createdAt = System.currentTimeMillis()
             )
 
@@ -259,6 +267,28 @@ class AuthRepository {
             )
             Result.success(fallback)
         }
+    }
+
+    suspend fun updateUserAddress(alamat: String): Result<User> {
+        val cleanAlamat = alamat.trim()
+        SessionManager.updateAddress(cleanAlamat)
+        val current = SessionManager.getCurrentUser()
+            ?: return Result.failure(IllegalStateException("Sesi pengguna tidak ditemukan."))
+        val updated = current.copy(alamat = cleanAlamat)
+        SessionManager.saveSession(updated)
+
+        val uid = auth?.currentUser?.uid ?: current.uid
+        val db = firestore
+        if (db != null && uid.isNotBlank()) {
+            try {
+                db.collection(Constants.COLLECTION_USERS)
+                    .document(uid)
+                    .set(updated.toMap())
+                    .await()
+            } catch (_: Exception) {
+            }
+        }
+        return Result.success(updated)
     }
 
     fun logout() {

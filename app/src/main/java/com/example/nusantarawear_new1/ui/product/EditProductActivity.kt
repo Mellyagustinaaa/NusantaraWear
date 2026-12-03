@@ -191,6 +191,8 @@ class EditProductActivity : AppCompatActivity() {
         val kategori = intent.getStringExtra(Constants.EXTRA_PRODUCT_CATEGORY).orEmpty()
         val stok = intent.getIntExtra(Constants.EXTRA_PRODUCT_STOCK, 0)
         currentImageUrl = intent.getStringExtra(Constants.EXTRA_PRODUCT_IMAGE_URL).orEmpty()
+        val sellerWhatsApp = intent.getStringExtra(Constants.EXTRA_PRODUCT_SELLER_WHATSAPP).orEmpty()
+        val sellerAddress = intent.getStringExtra(Constants.EXTRA_PRODUCT_SELLER_ADDRESS).orEmpty()
         createdAt = intent.getLongExtra(Constants.EXTRA_PRODUCT_CREATED_AT, System.currentTimeMillis())
 
         if (savedInstanceState == null) {
@@ -204,6 +206,8 @@ class EditProductActivity : AppCompatActivity() {
                         kategori = kategori,
                         stok = stok,
                         imageUrl = currentImageUrl,
+                        sellerWhatsApp = sellerWhatsApp,
+                        sellerAddress = sellerAddress,
                         createdAt = createdAt
                     )
                 )
@@ -227,9 +231,15 @@ class EditProductActivity : AppCompatActivity() {
         createdAt = product.createdAt
 
         binding.etNamaProdukEdit.setText(product.namaProduk)
-        binding.actvKategoriEdit.setText(product.kategori, false)
+        binding.actvKategoriEdit.setText(product.resolvedIsland, false)
         binding.etHargaEdit.setText(product.harga.toString())
         binding.etStokEdit.setText(product.stok.toString())
+        binding.etWhatsAppEdit.setText(
+            product.sellerWhatsApp.ifBlank { SessionManager.getCurrentWhatsApp() }
+        )
+        binding.etSellerAddressEdit.setText(
+            product.sellerAddress.ifBlank { SessionManager.getCurrentAddress() }
+        )
         binding.etDeskripsiEdit.setText(product.deskripsi)
         if (product.imageUrl.startsWith("http://") || product.imageUrl.startsWith("https://")) {
             binding.etImageUrlEdit.setText(product.imageUrl)
@@ -282,6 +292,8 @@ class EditProductActivity : AppCompatActivity() {
         }
         binding.etHargaEdit.doAfterTextChanged { binding.tilHargaEdit.error = null }
         binding.etStokEdit.doAfterTextChanged { binding.tilStokEdit.error = null }
+        binding.etWhatsAppEdit.doAfterTextChanged { binding.tilWhatsAppEdit.error = null }
+        binding.etSellerAddressEdit.doAfterTextChanged { binding.tilSellerAddressEdit.error = null }
         binding.etDeskripsiEdit.doAfterTextChanged { binding.tilDeskripsiEdit.error = null }
         binding.etImageUrlEdit.doAfterTextChanged { editable ->
             val url = editable?.toString()?.trim().orEmpty()
@@ -565,12 +577,16 @@ class EditProductActivity : AppCompatActivity() {
         val kategori = binding.actvKategoriEdit.text?.toString()?.trim().orEmpty()
         val hargaStr = binding.etHargaEdit.text?.toString()?.trim().orEmpty()
         val stokStr = binding.etStokEdit.text?.toString()?.trim().orEmpty()
+        val whatsapp = binding.etWhatsAppEdit.text?.toString()?.trim().orEmpty()
+        val sellerAddress = binding.etSellerAddressEdit.text?.toString()?.trim().orEmpty()
         val deskripsi = binding.etDeskripsiEdit.text?.toString()?.trim().orEmpty()
 
         binding.tilNamaProdukEdit.error = null
         binding.tilKategoriEdit.error = null
         binding.tilHargaEdit.error = null
         binding.tilStokEdit.error = null
+        binding.tilWhatsAppEdit.error = null
+        binding.tilSellerAddressEdit.error = null
         binding.tilDeskripsiEdit.error = null
 
         var isValid = true
@@ -580,8 +596,8 @@ class EditProductActivity : AppCompatActivity() {
             isValid = false
         }
 
-        if (kategori.isEmpty() || !Constants.PRODUCT_CATEGORIES.any { it.equals(kategori, ignoreCase = true) }) {
-            binding.tilKategoriEdit.error = "Kategori produk wajib dipilih"
+        if (kategori.isEmpty() || !Constants.isValidIsland(kategori)) {
+            binding.tilKategoriEdit.error = "Asal pulau wajib dipilih dari 5 pulau utama"
             isValid = false
         }
 
@@ -600,6 +616,19 @@ class EditProductActivity : AppCompatActivity() {
             isValid = false
         } else if (stok == null || stok < 0) {
             binding.tilStokEdit.error = "Stok tidak boleh bernilai negatif"
+            isValid = false
+        }
+
+        if (whatsapp.isEmpty()) {
+            binding.tilWhatsAppEdit.error = "Nomor WhatsApp penjual wajib diisi"
+            isValid = false
+        } else if (!com.example.nusantarawear_new1.utils.WhatsAppHelper.isValid(whatsapp)) {
+            binding.tilWhatsAppEdit.error = "Format nomor WhatsApp tidak valid (contoh: 081234567890)"
+            isValid = false
+        }
+
+        if (sellerAddress.isEmpty()) {
+            binding.tilSellerAddressEdit.error = "Alamat toko / penjual wajib diisi"
             isValid = false
         }
 
@@ -629,7 +658,9 @@ class EditProductActivity : AppCompatActivity() {
             stok = stok ?: 0,
             currentImageUrl = currentImageUrl,
             newImageUri = imageUriToUpload,
-            createdAt = createdAt
+            createdAt = createdAt,
+            sellerWhatsApp = whatsapp,
+            sellerAddress = sellerAddress
         )
     }
 

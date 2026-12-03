@@ -88,74 +88,39 @@
                     android:text="@string/cat_all" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipPakaianPengantin"
+                    android:id="@+id/chipSumatra"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_pakaian_pengantin" />
+                    android:text="@string/cat_sumatra" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipPakaianFormal"
+                    android:id="@+id/chipJawa"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_pakaian_formal" />
+                    android:text="@string/cat_jawa" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipPakaianPesta"
+                    android:id="@+id/chipKalimantan"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_pakaian_pesta" />
+                    android:text="@string/cat_kalimantan" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipPakaianUpacara"
+                    android:id="@+id/chipSulawesi"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_pakaian_upacara" />
+                    android:text="@string/cat_sulawesi" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipBatik"
+                    android:id="@+id/chipPapua"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_batik" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipTenun"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_tenun" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipSongket"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_songket" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipKebaya"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_kebaya" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipFashionEtnik"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_fashion_etnik" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipAksesoris"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_aksesoris" />
+                    android:text="@string/cat_papua" />
 
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>

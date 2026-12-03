@@ -110,16 +110,11 @@ class ProductFragment : Fragment() {
 
         binding.chipGroupCategories.setOnCheckedStateChangeListener { _, checkedIds ->
             val selectedCategory = when (checkedIds.firstOrNull()) {
-                R.id.chipPakaianPengantin -> Constants.CATEGORY_PAKAIAN_PENGANTIN
-                R.id.chipPakaianFormal -> Constants.CATEGORY_PAKAIAN_FORMAL
-                R.id.chipPakaianPesta -> Constants.CATEGORY_PAKAIAN_PESTA
-                R.id.chipPakaianUpacara -> Constants.CATEGORY_PAKAIAN_UPACARA
-                R.id.chipBatik -> Constants.CATEGORY_BATIK
-                R.id.chipTenun -> Constants.CATEGORY_TENUN
-                R.id.chipSongket -> Constants.CATEGORY_SONGKET
-                R.id.chipKebaya -> Constants.CATEGORY_KEBAYA
-                R.id.chipFashionEtnik -> Constants.CATEGORY_FASHION_ETNIK
-                R.id.chipAksesoris -> Constants.CATEGORY_AKSESORIS
+                R.id.chipSumatra -> Constants.ISLAND_SUMATRA
+                R.id.chipJawa -> Constants.ISLAND_JAWA
+                R.id.chipKalimantan -> Constants.ISLAND_KALIMANTAN
+                R.id.chipSulawesi -> Constants.ISLAND_SULAWESI
+                R.id.chipPapua -> Constants.ISLAND_PAPUA
                 else -> Constants.CATEGORY_ALL
             }
             productViewModel.setCategoryFilter(selectedCategory)
@@ -153,16 +148,11 @@ class ProductFragment : Fragment() {
 
     private fun syncCategoryChipSelection(category: String) {
         val targetChipId = when {
-            category.equals(Constants.CATEGORY_PAKAIAN_PENGANTIN, ignoreCase = true) -> R.id.chipPakaianPengantin
-            category.equals(Constants.CATEGORY_PAKAIAN_FORMAL, ignoreCase = true) -> R.id.chipPakaianFormal
-            category.equals(Constants.CATEGORY_PAKAIAN_PESTA, ignoreCase = true) -> R.id.chipPakaianPesta
-            category.equals(Constants.CATEGORY_PAKAIAN_UPACARA, ignoreCase = true) -> R.id.chipPakaianUpacara
-            category.equals(Constants.CATEGORY_BATIK, ignoreCase = true) -> R.id.chipBatik
-            category.equals(Constants.CATEGORY_TENUN, ignoreCase = true) -> R.id.chipTenun
-            category.equals(Constants.CATEGORY_SONGKET, ignoreCase = true) -> R.id.chipSongket
-            category.equals(Constants.CATEGORY_KEBAYA, ignoreCase = true) -> R.id.chipKebaya
-            category.equals(Constants.CATEGORY_FASHION_ETNIK, ignoreCase = true) -> R.id.chipFashionEtnik
-            category.equals(Constants.CATEGORY_AKSESORIS, ignoreCase = true) -> R.id.chipAksesoris
+            category.equals(Constants.ISLAND_SUMATRA, ignoreCase = true) -> R.id.chipSumatra
+            category.equals(Constants.ISLAND_JAWA, ignoreCase = true) -> R.id.chipJawa
+            category.equals(Constants.ISLAND_KALIMANTAN, ignoreCase = true) -> R.id.chipKalimantan
+            category.equals(Constants.ISLAND_SULAWESI, ignoreCase = true) -> R.id.chipSulawesi
+            category.equals(Constants.ISLAND_PAPUA, ignoreCase = true) -> R.id.chipPapua
             else -> R.id.chipAll
         }
         if (binding.chipGroupCategories.checkedChipId != targetChipId) {
@@ -293,12 +283,16 @@ class ProductFragment : Fragment() {
         val intent = Intent(requireContext(), ProductDetailActivity::class.java).apply {
             putExtra(Constants.EXTRA_PRODUCT_ID, product.id)
             putExtra(Constants.EXTRA_PRODUCT_NAME, product.namaProduk)
-            putExtra(Constants.EXTRA_PRODUCT_ASAL_DAERAH, product.asalDaerah)
+            putExtra(Constants.EXTRA_PRODUCT_ASAL_DAERAH, product.resolvedAsalDaerah)
             putExtra(Constants.EXTRA_PRODUCT_DESC, product.deskripsi)
             putExtra(Constants.EXTRA_PRODUCT_PRICE, product.harga)
-            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.kategori)
+            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.resolvedIsland)
             putExtra(Constants.EXTRA_PRODUCT_STOCK, product.stok)
             putExtra(Constants.EXTRA_PRODUCT_IMAGE_URL, product.imageUrl)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_ID, product.sellerId)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_NAME, product.sellerName)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_WHATSAPP, product.sellerWhatsApp)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_ADDRESS, product.sellerAddress)
             putExtra(Constants.EXTRA_PRODUCT_CREATED_AT, product.createdAt)
             putExtra(Constants.EXTRA_PRODUCT_UPDATED_AT, product.updatedAt)
         }
@@ -315,9 +309,11 @@ class ProductFragment : Fragment() {
             putExtra(Constants.EXTRA_PRODUCT_NAME, product.namaProduk)
             putExtra(Constants.EXTRA_PRODUCT_DESC, product.deskripsi)
             putExtra(Constants.EXTRA_PRODUCT_PRICE, product.harga)
-            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.kategori)
+            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.resolvedIsland)
             putExtra(Constants.EXTRA_PRODUCT_STOCK, product.stok)
             putExtra(Constants.EXTRA_PRODUCT_IMAGE_URL, product.imageUrl)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_WHATSAPP, product.sellerWhatsApp)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_ADDRESS, product.sellerAddress)
             putExtra(Constants.EXTRA_PRODUCT_CREATED_AT, product.createdAt)
             putExtra(Constants.EXTRA_PRODUCT_UPDATED_AT, product.updatedAt)
         }

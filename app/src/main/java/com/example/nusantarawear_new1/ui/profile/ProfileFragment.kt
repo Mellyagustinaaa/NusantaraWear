@@ -66,6 +66,12 @@ class ProfileFragment : Fragment() {
         } else {
             "${role.label} (Jelajah & Pesan Produk)"
         }
+        binding.tvLabelInfoAddress.text = if (isSeller) {
+            getString(R.string.label_seller_address)
+        } else {
+            getString(R.string.label_buyer_address)
+        }
+        binding.tvInfoAddress.text = SessionManager.getCurrentAddress().ifBlank { "Belum diisi" }
         binding.btnRolePrimaryAction.text = if (isSeller) {
             "Pesanan Masuk"
         } else {
@@ -83,6 +89,7 @@ class ProfileFragment : Fragment() {
                     binding.tvProfileEmail.text = user.email
                     binding.tvInfoName.text = user.nama
                     binding.tvInfoEmail.text = user.email
+                    binding.tvInfoAddress.text = user.alamat.ifBlank { "Belum diisi" }
                     binding.tvInfoUid.text = user.uid
                     binding.tvInfoCreatedAt.text = FormatUtils.formatDate(user.createdAt)
                     binding.tvAvatarInitial.text = extractInitials(user.nama)
@@ -113,6 +120,9 @@ class ProfileFragment : Fragment() {
     }
 
     private fun setupClickListeners() {
+        binding.btnEditAddress.setOnClickListener {
+            showEditAddressDialog()
+        }
         binding.btnRolePrimaryAction.setOnClickListener {
             showRoleSummaryDialog()
         }
@@ -124,6 +134,41 @@ class ProfileFragment : Fragment() {
         binding.btnLogout.setOnClickListener {
             showLogoutConfirmationDialog()
         }
+    }
+
+    private fun showEditAddressDialog() {
+        val currentAddr = SessionManager.getCurrentAddress()
+        val input = com.google.android.material.textfield.TextInputEditText(requireContext()).apply {
+            hint = getString(R.string.hint_address)
+            setText(currentAddr)
+            setSelection(currentAddr.length)
+            setPadding(48, 32, 48, 32)
+        }
+        val title = if (SessionManager.isSeller()) {
+            "Ubah Alamat Toko / Penjual"
+        } else {
+            "Ubah Alamat Pengiriman"
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(title)
+            .setView(input)
+            .setPositiveButton("Simpan") { _, _ ->
+                val newAddr = input.text?.toString()?.trim().orEmpty()
+                if (newAddr.isEmpty()) {
+                    Toast.makeText(requireContext(), "Alamat tidak boleh kosong.", Toast.LENGTH_SHORT).show()
+                } else {
+                    authViewModel.updateAddress(newAddr) { ok ->
+                        binding.tvInfoAddress.text = newAddr
+                        Toast.makeText(
+                            requireContext(),
+                            if (ok) "Alamat berhasil diperbarui." else "Alamat disimpan secara lokal.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .show()
     }
 
     private fun showRoleSummaryDialog() {

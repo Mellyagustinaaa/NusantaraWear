@@ -85,6 +85,10 @@ class ProductDetailActivity : AppCompatActivity() {
         val kategori = intent.getStringExtra(Constants.EXTRA_PRODUCT_CATEGORY).orEmpty()
         val stok = intent.getIntExtra(Constants.EXTRA_PRODUCT_STOCK, 0)
         val imageUrl = intent.getStringExtra(Constants.EXTRA_PRODUCT_IMAGE_URL).orEmpty()
+        val sellerId = intent.getStringExtra(Constants.EXTRA_PRODUCT_SELLER_ID).orEmpty()
+        val sellerName = intent.getStringExtra(Constants.EXTRA_PRODUCT_SELLER_NAME).orEmpty().ifBlank { "NusantaraWear Official" }
+        val sellerWhatsApp = intent.getStringExtra(Constants.EXTRA_PRODUCT_SELLER_WHATSAPP).orEmpty()
+        val sellerAddress = intent.getStringExtra(Constants.EXTRA_PRODUCT_SELLER_ADDRESS).orEmpty()
         val createdAt = intent.getLongExtra(Constants.EXTRA_PRODUCT_CREATED_AT, 0L)
         val updatedAt = intent.getLongExtra(Constants.EXTRA_PRODUCT_UPDATED_AT, createdAt)
 
@@ -98,6 +102,10 @@ class ProductDetailActivity : AppCompatActivity() {
                 kategori = kategori,
                 stok = stok,
                 imageUrl = imageUrl,
+                sellerId = sellerId,
+                sellerName = sellerName,
+                sellerWhatsApp = sellerWhatsApp,
+                sellerAddress = sellerAddress,
                 createdAt = createdAt,
                 updatedAt = updatedAt
             )
@@ -126,9 +134,10 @@ class ProductDetailActivity : AppCompatActivity() {
     private fun renderProduct(product: Product) {
         currentProduct = product
         showDetailSkeleton(false)
+        val island = product.resolvedIsland
         val origin = product.resolvedAsalDaerah
         binding.tvDetailName.text = product.namaProduk
-        binding.tvDetailCategory.text = product.kategori
+        binding.tvDetailCategory.text = island
         binding.tvDetailPrice.text = FormatUtils.formatRupiah(product.harga)
         val stockText = if (product.stok > 0) {
             "Stok: ${product.stok} pcs"
@@ -139,7 +148,16 @@ class ProductDetailActivity : AppCompatActivity() {
         binding.tvDetailDescription.text = product.deskripsi
 
         val timestamp = if (product.updatedAt > 0L) product.updatedAt else product.createdAt
-        binding.tvDetailMetadata.text = "ID: ${product.id}  •  Asal: $origin\nDiperbarui: ${FormatUtils.formatDate(timestamp)}"
+        val storeAddr = product.sellerAddress.ifBlank { origin }
+        binding.tvDetailMetadata.text = if (isSeller) {
+            val waDisplay = com.example.nusantarawear_new1.utils.WhatsAppHelper.normalize(product.sellerWhatsApp)
+                ?.let { "+$it" }
+                ?: "Belum diisi"
+            "ID: ${product.id}  •  Pulau: $island\nPenjual: ${product.sellerName}  •  WA Toko: $waDisplay\nAlamat Toko: $storeAddr\nDiperbarui: ${FormatUtils.formatDate(timestamp)}"
+        } else {
+            // Nomor WhatsApp penjual tidak ditampilkan di etalase pembeli; langsung terhubung saat klik "Beli Sekarang"
+            "ID: ${product.id}  •  Pulau: $island\nPenjual: ${product.sellerName}\nAlamat Toko: $storeAddr\nDiperbarui: ${FormatUtils.formatDate(timestamp)}"
+        }
 
         if (!isSeller) {
             updateFavoriteButtonUi(product.id)
@@ -208,27 +226,59 @@ class ProductDetailActivity : AppCompatActivity() {
             Toast.makeText(this, "Maaf, stok produk sedang habis.", Toast.LENGTH_SHORT).show()
             return
         }
-        MaterialAlertDialogBuilder(this)
-            .setTitle("Konfirmasi Pesanan")
-            .setMessage(
-                "Produk: ${product.namaProduk}\n" +
-                    "Harga: ${FormatUtils.formatRupiah(product.harga)}\n" +
-                    "Asal Daerah: ${product.resolvedAsalDaerah}\n\n" +
-                    "Tambahkan produk ini ke keranjang pesanan Anda?"
-            )
-            .setPositiveButton("Pesan Sekarang") { _, _ ->
-                val buyerName = SessionManager.getCurrentUser()?.nama?.ifBlank { "Pembeli" } ?: "Pembeli"
-                val timestamp = FormatUtils.formatDate(System.currentTimeMillis())
-                val summary = "$timestamp • ${product.namaProduk} (${FormatUtils.formatRupiah(product.harga)}) — $buyerName"
-                SessionManager.recordOrder(summary)
-                Toast.makeText(
-                    this,
-                    "Pesanan untuk \"${product.namaProduk}\" berhasil dicatat!",
-                    Toast.LENGTH_LONG
-                ).show()
+        val savedAddress = SessionManager.getCurrentAddress()
+        if (savedAddress.isBlank()) {
+            // Minta alamat pengiriman terlebih dahulu jika akun pembeli belum memiliki alamat
+            val input = com.google.android.material.textfield.TextInputEditText(this).apply {
+                hint = getString(R.string.hint_address)
+                setPadding(48, 32, 48, 32)
             }
-            .setNegativeButton(getString(R.string.action_cancel), null)
-            .show()
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Alamat Pengiriman")
+                .setMessage("Masukkan alamat pengiriman Anda agar penjual mengetahui lokasi tujuan pesanan:")
+                .setView(input)
+                .setPositiveButton("Lanjut ke WhatsApp") { _, _ ->
+                    val addr = input.text?.toString()?.trim().orEmpty()
+                    if (addr.isEmpty()) {
+                        Toast.makeText(this, "Alamat pengiriman wajib diisi.", Toast.LENGTH_SHORT).show()
+                    } else {
+                        SessionManager.updateAddress(addr)
+                        proceedToWhatsAppOrder(product, addr)
+                    }
+                }
+                .setNegativeButton(getString(R.string.action_cancel), null)
+                .show()
+        } else {
+            proceedToWhatsAppOrder(product, savedAddress)
+        }
+    }
+
+    private fun proceedToWhatsAppOrder(product: Product, buyerAddress: String) {
+        val island = product.resolvedIsland
+        val formattedPrice = FormatUtils.formatRupiah(product.harga)
+        val buyerName = SessionManager.getCurrentUser()?.nama?.ifBlank { "Pembeli" } ?: "Pembeli"
+        val storeAddr = product.sellerAddress.ifBlank { product.resolvedAsalDaerah }
+        val message = com.example.nusantarawear_new1.utils.WhatsAppHelper.buildProductMessage(
+            namaProduk = product.namaProduk,
+            pulau = island,
+            hargaFormatted = formattedPrice,
+            buyerName = buyerName,
+            buyerAddress = buyerAddress
+        )
+
+        val opened = com.example.nusantarawear_new1.utils.WhatsAppHelper.openChat(
+            context = this,
+            rawNumber = product.sellerWhatsApp,
+            message = message
+        )
+        if (opened) {
+            val timestamp = FormatUtils.formatDate(System.currentTimeMillis())
+            val summary = "$timestamp • ${product.namaProduk} ($island • $formattedPrice)\n" +
+                "Pembeli: $buyerName\n" +
+                "Alamat Pembeli: $buyerAddress\n" +
+                "Alamat Toko: $storeAddr"
+            SessionManager.recordOrder(summary)
+        }
     }
 
     private fun openEditScreen() {
@@ -242,9 +292,11 @@ class ProductDetailActivity : AppCompatActivity() {
             putExtra(Constants.EXTRA_PRODUCT_NAME, product.namaProduk)
             putExtra(Constants.EXTRA_PRODUCT_DESC, product.deskripsi)
             putExtra(Constants.EXTRA_PRODUCT_PRICE, product.harga)
-            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.kategori)
+            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.resolvedIsland)
             putExtra(Constants.EXTRA_PRODUCT_STOCK, product.stok)
             putExtra(Constants.EXTRA_PRODUCT_IMAGE_URL, product.imageUrl)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_WHATSAPP, product.sellerWhatsApp)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_ADDRESS, product.sellerAddress)
             putExtra(Constants.EXTRA_PRODUCT_CREATED_AT, product.createdAt)
             putExtra(Constants.EXTRA_PRODUCT_UPDATED_AT, product.updatedAt)
         }

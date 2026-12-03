@@ -214,113 +214,69 @@
                 app:singleSelection="false">
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomePengantin"
+                    android:id="@+id/chipHomeAll"
                     style="@style/Widget.Material3.Chip.Assist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_pakaian_pengantin"
-                    android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
+                    android:text="@string/cat_all"
+                    android:textColor="@color/white"
+                    app:chipBackgroundColor="@color/forest_moss"
+                    app:chipStrokeColor="@color/sage_olive"
                     app:chipStrokeWidth="1dp" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomeFormal"
+                    android:id="@+id/chipHomeSumatra"
                     style="@style/Widget.Material3.Chip.Assist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_pakaian_formal"
-                    android:textColor="@color/dark_brown"
+                    android:text="@string/cat_sumatra"
+                    android:textColor="@color/warm_stone"
                     app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
+                    app:chipStrokeColor="@color/sage_olive"
                     app:chipStrokeWidth="1dp" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomePesta"
+                    android:id="@+id/chipHomeJawa"
                     style="@style/Widget.Material3.Chip.Assist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_pakaian_pesta"
-                    android:textColor="@color/dark_brown"
+                    android:text="@string/cat_jawa"
+                    android:textColor="@color/warm_stone"
                     app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
+                    app:chipStrokeColor="@color/sage_olive"
                     app:chipStrokeWidth="1dp" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomeUpacara"
+                    android:id="@+id/chipHomeKalimantan"
                     style="@style/Widget.Material3.Chip.Assist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_pakaian_upacara"
-                    android:textColor="@color/dark_brown"
+                    android:text="@string/cat_kalimantan"
+                    android:textColor="@color/warm_stone"
                     app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
+                    app:chipStrokeColor="@color/sage_olive"
                     app:chipStrokeWidth="1dp" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomeBatik"
+                    android:id="@+id/chipHomeSulawesi"
                     style="@style/Widget.Material3.Chip.Assist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_batik"
-                    android:textColor="@color/dark_brown"
+                    android:text="@string/cat_sulawesi"
+                    android:textColor="@color/warm_stone"
                     app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
+                    app:chipStrokeColor="@color/sage_olive"
                     app:chipStrokeWidth="1dp" />
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomeTenun"
+                    android:id="@+id/chipHomePapua"
                     style="@style/Widget.Material3.Chip.Assist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/cat_tenun"
-                    android:textColor="@color/dark_brown"
+                    android:text="@string/cat_papua"
+                    android:textColor="@color/warm_stone"
                     app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
-                    app:chipStrokeWidth="1dp" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomeSongket"
-                    style="@style/Widget.Material3.Chip.Assist"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_songket"
-                    android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
-                    app:chipStrokeWidth="1dp" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomeKebaya"
-                    style="@style/Widget.Material3.Chip.Assist"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_kebaya"
-                    android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
-                    app:chipStrokeWidth="1dp" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomeEtnik"
-                    style="@style/Widget.Material3.Chip.Assist"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_fashion_etnik"
-                    android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
-                    app:chipStrokeWidth="1dp" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipHomeAksesoris"
-                    style="@style/Widget.Material3.Chip.Assist"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/cat_aksesoris"
-                    android:textColor="@color/dark_brown"
-                    app:chipBackgroundColor="@color/dark_pine"
-                    app:chipStrokeColor="@color/beige_dark"
+                    app:chipStrokeColor="@color/sage_olive"
                     app:chipStrokeWidth="1dp" />
 
             </com.google.android.material.chip.ChipGroup>

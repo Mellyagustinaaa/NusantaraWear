@@ -117,10 +117,11 @@ class ProductViewModel(
         val filtered = allProductsCache.filter { product ->
             val matchesQuery = query.isEmpty() ||
                 product.namaProduk.lowercase(Locale.ROOT).contains(query) ||
-                product.asalDaerah.lowercase(Locale.ROOT).contains(query)
+                product.resolvedAsalDaerah.lowercase(Locale.ROOT).contains(query) ||
+                product.resolvedIsland.lowercase(Locale.ROOT).contains(query)
             val matchesCategory = category.isEmpty() ||
                 category.equals(Constants.CATEGORY_ALL, ignoreCase = true) ||
-                product.kategori.equals(category, ignoreCase = true)
+                product.resolvedIsland.equals(category, ignoreCase = true)
             matchesQuery && matchesCategory
         }
 
@@ -133,7 +134,9 @@ class ProductViewModel(
         harga: Long,
         kategori: String,
         stok: Int,
-        imageUri: Uri?
+        imageUri: Uri?,
+        sellerWhatsApp: String = "",
+        sellerAddress: String = ""
     ) {
         _crudActionState.value = UiState.Loading
         viewModelScope.launch {
@@ -143,7 +146,9 @@ class ProductViewModel(
                 harga = harga,
                 kategori = kategori,
                 stok = stok,
-                imageUri = imageUri
+                imageUri = imageUri,
+                sellerWhatsApp = sellerWhatsApp,
+                sellerAddress = sellerAddress
             )
             result.fold(
                 onSuccess = {
@@ -167,7 +172,9 @@ class ProductViewModel(
         stok: Int,
         currentImageUrl: String,
         newImageUri: Uri?,
-        createdAt: Long
+        createdAt: Long,
+        sellerWhatsApp: String = "",
+        sellerAddress: String = ""
     ) {
         _crudActionState.value = UiState.Loading
         viewModelScope.launch {
@@ -180,7 +187,9 @@ class ProductViewModel(
                 stok = stok,
                 currentImageUrl = currentImageUrl,
                 newImageUri = newImageUri,
-                createdAt = createdAt
+                createdAt = createdAt,
+                sellerWhatsApp = sellerWhatsApp,
+                sellerAddress = sellerAddress
             )
             result.fold(
                 onSuccess = {

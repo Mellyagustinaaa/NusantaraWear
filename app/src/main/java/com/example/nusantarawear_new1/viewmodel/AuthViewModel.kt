@@ -32,10 +32,17 @@ class AuthViewModel(
         return repository.isSeller()
     }
 
-    fun register(nama: String, email: String, password: String, role: UserRole = UserRole.BUYER) {
+    fun register(
+        nama: String,
+        email: String,
+        password: String,
+        role: UserRole = UserRole.BUYER,
+        whatsapp: String = "",
+        alamat: String = ""
+    ) {
         _authState.value = UiState.Loading
         viewModelScope.launch {
-            val result = repository.register(nama, email, password, role)
+            val result = repository.register(nama, email, password, role, whatsapp, alamat)
             result.fold(
                 onSuccess = { user ->
                     _authState.value = UiState.Success(user)
@@ -80,6 +87,21 @@ class AuthViewModel(
                     _userProfileState.value = UiState.Error(
                         error.message ?: "Gagal memuat profil pengguna."
                     )
+                }
+            )
+        }
+    }
+
+    fun updateAddress(alamat: String, onComplete: ((Boolean) -> Unit)? = null) {
+        viewModelScope.launch {
+            val result = repository.updateUserAddress(alamat)
+            result.fold(
+                onSuccess = { user ->
+                    _userProfileState.value = UiState.Success(user)
+                    onComplete?.invoke(true)
+                },
+                onFailure = {
+                    onComplete?.invoke(false)
                 }
             )
         }

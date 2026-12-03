@@ -47,13 +47,11 @@ class ProductRepository {
             var products = snapshot.documents
                 .mapNotNull { Product.fromDocument(it) }
 
-            val requiredAdatIds = setOf("ADAT-001", "ADAT-002", "ADAT-003", "ADAT-004", "ADAT-005")
+            val requiredIslandIds = setOf("ADAT-001", "ADAT-002", "ADAT-003", "ADAT-005", "ISLAND-KAL-001", "ISLAND-PAP-001")
             val existingIds = products.map { it.id }.toSet()
-            val hasAllAdat = requiredAdatIds.all { it in existingIds }
-            val hasBatik = products.any { it.kategori.equals(Constants.CATEGORY_BATIK, ignoreCase = true) }
-            val hasSongket = products.any { it.kategori.equals(Constants.CATEGORY_SONGKET, ignoreCase = true) }
+            val hasAllIslands = requiredIslandIds.all { it in existingIds }
 
-            if (!hasSeededInitialCatalog && (!hasAllAdat || !hasBatik || !hasSongket)) {
+            if (!hasSeededInitialCatalog && !hasAllIslands) {
                 hasSeededInitialCatalog = true
                 val seeded = seedInitialCatalog(db, products)
                 products = seeded
@@ -77,9 +75,10 @@ class ProductRepository {
                     namaProduk = "Batik Solo Premium",
                     deskripsi = "Deskripsi busana etnik Nusantara",
                     harga = 250000L,
-                    kategori = Constants.CATEGORY_BATIK,
+                    kategori = Constants.ISLAND_JAWA,
                     stok = 10,
                     imageUrl = "",
+                    sellerWhatsApp = DEFAULT_SELLER_WA,
                     createdAt = System.currentTimeMillis()
                 )
             return Result.success(found)
@@ -167,18 +166,34 @@ class ProductRepository {
         harga: Long,
         kategori: String,
         stok: Int,
-        imageUri: Uri?
+        imageUri: Uri?,
+        sellerWhatsApp: String = "",
+        sellerAddress: String = ""
     ): Result<Product> {
+        val island = Constants.canonicalIsland(kategori) ?: Constants.ISLAND_JAWA
+        val sellerUser = com.example.nusantarawear_new1.utils.SessionManager.getCurrentUser()
+        val normalizedWa = com.example.nusantarawear_new1.utils.WhatsAppHelper.normalize(sellerWhatsApp)
+            ?: com.example.nusantarawear_new1.utils.WhatsAppHelper.normalize(sellerUser?.whatsapp)
+            ?: ""
+        val resolvedAddress = sellerAddress.trim().ifBlank {
+            sellerUser?.alamat?.trim().orEmpty().ifBlank { island }
+        }
+
         val db = firestore ?: run {
             val now = System.currentTimeMillis()
             val newProduct = Product(
                 id = "demo_${now}",
                 namaProduk = namaProduk.trim(),
+                asalDaerah = island,
                 deskripsi = deskripsi.trim(),
                 harga = harga,
-                kategori = kategori.trim(),
+                kategori = island,
                 stok = stok,
                 imageUrl = imageUri?.toString().orEmpty(),
+                sellerId = sellerUser?.uid.orEmpty(),
+                sellerName = sellerUser?.nama?.ifBlank { "Penjual NusantaraWear" } ?: "Penjual NusantaraWear",
+                sellerWhatsApp = normalizedWa,
+                sellerAddress = resolvedAddress,
                 createdAt = now,
                 updatedAt = now
             )
@@ -204,11 +219,16 @@ class ProductRepository {
             val newProduct = Product(
                 id = docRef.id,
                 namaProduk = namaProduk.trim(),
+                asalDaerah = island,
                 deskripsi = deskripsi.trim(),
                 harga = harga,
-                kategori = kategori.trim(),
+                kategori = island,
                 stok = stok,
                 imageUrl = uploadedImageUrl,
+                sellerId = sellerUser?.uid.orEmpty(),
+                sellerName = sellerUser?.nama?.ifBlank { "Penjual NusantaraWear" } ?: "Penjual NusantaraWear",
+                sellerWhatsApp = normalizedWa,
+                sellerAddress = resolvedAddress,
                 createdAt = now,
                 updatedAt = now
             )
@@ -229,19 +249,35 @@ class ProductRepository {
         stok: Int,
         currentImageUrl: String,
         newImageUri: Uri?,
-        createdAt: Long
+        createdAt: Long,
+        sellerWhatsApp: String = "",
+        sellerAddress: String = ""
     ): Result<Product> {
+        val island = Constants.canonicalIsland(kategori) ?: Constants.ISLAND_JAWA
+        val sellerUser = com.example.nusantarawear_new1.utils.SessionManager.getCurrentUser()
+        val normalizedWa = com.example.nusantarawear_new1.utils.WhatsAppHelper.normalize(sellerWhatsApp)
+            ?: com.example.nusantarawear_new1.utils.WhatsAppHelper.normalize(sellerUser?.whatsapp)
+            ?: ""
+        val resolvedAddress = sellerAddress.trim().ifBlank {
+            sellerUser?.alamat?.trim().orEmpty().ifBlank { island }
+        }
+
         val db = firestore ?: run {
             val now = System.currentTimeMillis()
             val finalImage = newImageUri?.toString() ?: currentImageUrl
             val updated = Product(
                 id = productId,
                 namaProduk = namaProduk.trim(),
+                asalDaerah = island,
                 deskripsi = deskripsi.trim(),
                 harga = harga,
-                kategori = kategori.trim(),
+                kategori = island,
                 stok = stok,
                 imageUrl = finalImage,
+                sellerId = sellerUser?.uid.orEmpty(),
+                sellerName = sellerUser?.nama?.ifBlank { "Penjual NusantaraWear" } ?: "Penjual NusantaraWear",
+                sellerWhatsApp = normalizedWa,
+                sellerAddress = resolvedAddress,
                 createdAt = if (createdAt > 0L) createdAt else now,
                 updatedAt = now
             )
@@ -275,11 +311,16 @@ class ProductRepository {
             val updatedProduct = Product(
                 id = productId,
                 namaProduk = namaProduk.trim(),
+                asalDaerah = island,
                 deskripsi = deskripsi.trim(),
                 harga = harga,
-                kategori = kategori.trim(),
+                kategori = island,
                 stok = stok,
                 imageUrl = finalImageUrl,
+                sellerId = sellerUser?.uid.orEmpty(),
+                sellerName = sellerUser?.nama?.ifBlank { "Penjual NusantaraWear" } ?: "Penjual NusantaraWear",
+                sellerWhatsApp = normalizedWa,
+                sellerAddress = resolvedAddress,
                 createdAt = if (createdAt > 0L) createdAt else now,
                 updatedAt = now
             )
@@ -394,6 +435,8 @@ class ProductRepository {
     }
 
     companion object {
+        private const val DEFAULT_SELLER_WA = "6281234567890"
+
         @Volatile
         private var hasSeededInitialCatalog: Boolean = false
 
@@ -402,11 +445,13 @@ class ProductRepository {
                 id = "ADAT-001",
                 namaProduk = "Set Pakaian Adat Ulee Balang",
                 asalDaerah = "Aceh",
-                kategori = Constants.CATEGORY_PAKAIAN_PENGANTIN,
+                kategori = Constants.ISLAND_SUMATRA,
                 harga = 2500000L,
                 deskripsi = "Pakaian tradisional Aceh yang melambangkan keberanian dan keanggunan. Untuk pria disebut Linto Baro, sedangkan untuk wanita disebut Dara Baro. Dihiasi sulaman emas yang mencerminkan budaya Melayu dan Islam.",
                 stok = 10,
                 imageUrl = "https://upload.wikimedia.org/wikipedia/commons/4/4e/Linto_Baro_and_Dara_Baro.jpg",
+                sellerName = "Galeri Wastra Aceh",
+                sellerWhatsApp = DEFAULT_SELLER_WA,
                 createdAt = baseTime,
                 updatedAt = baseTime
             ),
@@ -414,11 +459,13 @@ class ProductRepository {
                 id = "ADAT-002",
                 namaProduk = "Jawi Jangkep dan Kebaya",
                 asalDaerah = "Jawa Tengah",
-                kategori = Constants.CATEGORY_PAKAIAN_FORMAL,
+                kategori = Constants.ISLAND_JAWA,
                 harga = 1800000L,
                 deskripsi = "Pakaian adat khas Jawa Tengah. Pria mengenakan Jawi Jangkep (beskap, keris, blangkon), sedangkan wanita mengenakan Kebaya yang anggun dengan paduan kain batik klasik.",
                 stok = 12,
                 imageUrl = "https://upload.wikimedia.org/wikipedia/commons/2/23/Javanese_traditional_clothes.jpg",
+                sellerName = "Batik Kraton Solo",
+                sellerWhatsApp = DEFAULT_SELLER_WA,
                 createdAt = baseTime - 1000L,
                 updatedAt = baseTime - 1000L
             ),
@@ -426,35 +473,55 @@ class ProductRepository {
                 id = "ADAT-003",
                 namaProduk = "Baju Bodo",
                 asalDaerah = "Sulawesi Selatan",
-                kategori = Constants.CATEGORY_PAKAIAN_PESTA,
+                kategori = Constants.ISLAND_SULAWESI,
                 harga = 1200000L,
                 deskripsi = "Pakaian adat suku Bugis berbentuk segi empat dan berlengan pendek. Dikenal sebagai salah satu busana tertua di dunia dengan warna cerah yang melambangkan usia pemakainya.",
                 stok = 15,
                 imageUrl = "https://upload.wikimedia.org/wikipedia/commons/b/b3/Baju_Bodo.jpg",
+                sellerName = "Tenun Makassar Heritage",
+                sellerWhatsApp = DEFAULT_SELLER_WA,
                 createdAt = baseTime - 2000L,
                 updatedAt = baseTime - 2000L
             ),
             Product(
-                id = "ADAT-004",
-                namaProduk = "Payas Agung",
-                asalDaerah = "Bali",
-                kategori = Constants.CATEGORY_PAKAIAN_PENGANTIN,
-                harga = 3000000L,
-                deskripsi = "Busana adat Bali yang mewah. Identik dengan warna cerah, kain prada emas, serta penggunaan mahkota emas yang menjulang tinggi untuk pria maupun wanita.",
-                stok = 8,
-                imageUrl = "https://upload.wikimedia.org/wikipedia/commons/9/90/Balinese_traditional_clothing.jpg",
+                id = "ISLAND-KAL-001",
+                namaProduk = "Busana Adat King Baba & Sasirangan",
+                asalDaerah = "Kalimantan Barat & Selatan",
+                kategori = Constants.ISLAND_KALIMANTAN,
+                harga = 1650000L,
+                deskripsi = "Perpaduan busana adat khas Kalimantan dengan motif tradisional Dayak dan kain Sasirangan pewarnaan tangan yang melambangkan keharmonisan alam Borneo.",
+                stok = 9,
+                imageUrl = "drawable://img_fashion_etnik",
+                sellerName = "Borneo Craft Gallery",
+                sellerWhatsApp = DEFAULT_SELLER_WA,
                 createdAt = baseTime - 3000L,
                 updatedAt = baseTime - 3000L
+            ),
+            Product(
+                id = "ISLAND-PAP-001",
+                namaProduk = "Busana Adat Ewer & Tenun Papua",
+                asalDaerah = "Papua",
+                kategori = Constants.ISLAND_PAPUA,
+                harga = 1450000L,
+                deskripsi = "Busana etnik khas Papua dengan sentuhan motif Cenderawasih dan ornamen manik tradisional yang merepresentasikan kekayaan budaya Bumi Cenderawasih.",
+                stok = 7,
+                imageUrl = "drawable://img_fashion_tenun",
+                sellerName = "Wastra Papua Nusantara",
+                sellerWhatsApp = DEFAULT_SELLER_WA,
+                createdAt = baseTime - 3500L,
+                updatedAt = baseTime - 3500L
             ),
             Product(
                 id = "ADAT-005",
                 namaProduk = "Pakaian Adat Batak Toba (Ulos)",
                 asalDaerah = "Sumatera Utara",
-                kategori = Constants.CATEGORY_PAKAIAN_UPACARA,
+                kategori = Constants.ISLAND_SUMATRA,
                 harga = 1500000L,
                 deskripsi = "Menggunakan kain tenun Ulos sebagai material utama. Ulos memiliki makna sakral yang digunakan dalam berbagai perayaan penting masyarakat Batak.",
                 stok = 14,
                 imageUrl = "https://upload.wikimedia.org/wikipedia/commons/7/7b/Ulos_Batak.jpg",
+                sellerName = "Galeri Ulos Toba",
+                sellerWhatsApp = DEFAULT_SELLER_WA,
                 createdAt = baseTime - 4000L,
                 updatedAt = baseTime - 4000L
             ),
@@ -462,49 +529,29 @@ class ProductRepository {
                 id = "nw_batik_sogan_solo",
                 namaProduk = "Kemeja Batik Tulis Sogan Kraton Solo",
                 asalDaerah = "Jawa Tengah",
-                deskripsi = "Kemeja batik tulis klasik bermotif Parang Sogan khas Kraton Surakarta. Dibuat menggunakan kain katun primisima halus dengan pewarnaan soga alami yang memberikan kesan berwibawa, nyaman, dan elegan untuk acara resmi maupun kasual.",
+                deskripsi = "Kemeja batik tulis klasik bermotif Parang Sogan khas Kraton Surakarta. Dibuat menggunakan kain katun primisima halus dengan pewarnaan soga alami yang memberikan kesan berwibawa, nyaman, dan elegan.",
                 harga = 485000L,
-                kategori = Constants.CATEGORY_BATIK,
+                kategori = Constants.ISLAND_JAWA,
                 stok = 15,
                 imageUrl = "drawable://img_batik_sogan",
+                sellerName = "Batik Kraton Solo",
+                sellerWhatsApp = DEFAULT_SELLER_WA,
                 createdAt = baseTime - 86400000L * 4,
                 updatedAt = baseTime - 86400000L * 4
-            ),
-            Product(
-                id = "nw_batik_megamendung_cirebon",
-                namaProduk = "Outer Batik Cap Mega Mendung Cirebon",
-                asalDaerah = "Jawa Barat",
-                deskripsi = "Outer modern unisex dengan motif legendaris Mega Mendung khas Cirebon dalam perpaduan warna coklat perunggu dan emas. Potongan santai dan rapi, cocok dipadukan dengan busana kerja maupun harian.",
-                harga = 365000L,
-                kategori = Constants.CATEGORY_BATIK,
-                stok = 20,
-                imageUrl = "drawable://img_batik_megamendung",
-                createdAt = baseTime - 86400000L * 3,
-                updatedAt = baseTime - 86400000L * 3
             ),
             Product(
                 id = "nw_songket_lepus_palembang",
                 namaProduk = "Kain & Selendang Songket Lepus Emas Palembang",
                 asalDaerah = "Sumatera Selatan",
-                deskripsi = "Set kain dan selendang Songket Lepus tenun tangan asli Palembang dengan benang emas berkualitas tinggi bermotif Pucuk Rebung. Menghadirkan kemewahan warisan Sriwijaya untuk acara adat, pernikahan, dan resepsi formal.",
+                deskripsi = "Set kain dan selendang Songket Lepus tenun tangan asli Palembang dengan benang emas berkualitas tinggi bermotif Pucuk Rebung.",
                 harga = 1250000L,
-                kategori = Constants.CATEGORY_SONGKET,
+                kategori = Constants.ISLAND_SUMATRA,
                 stok = 8,
                 imageUrl = "drawable://img_songket_palembang",
+                sellerName = "Songket Sriwijaya",
+                sellerWhatsApp = DEFAULT_SELLER_WA,
                 createdAt = baseTime - 86400000L * 2,
                 updatedAt = baseTime - 86400000L * 2
-            ),
-            Product(
-                id = "nw_songket_pandai_sikek",
-                namaProduk = "Tunik Songket Pandai Sikek Minangkabau",
-                asalDaerah = "Sumatera Barat",
-                deskripsi = "Tunik baju kurung modern berbahan tenun Songket Pandai Sikek khas Sumatera Barat. Dihiasi sulaman benang emas motif geometris tradisional yang anggun dan nyaman dikenakan sepanjang hari.",
-                harga = 790000L,
-                kategori = Constants.CATEGORY_SONGKET,
-                stok = 12,
-                imageUrl = "drawable://img_songket_minang",
-                createdAt = baseTime - 86400000L,
-                updatedAt = baseTime - 86400000L
             )
         )
 

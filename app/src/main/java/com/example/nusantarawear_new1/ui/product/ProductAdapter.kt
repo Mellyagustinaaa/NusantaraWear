@@ -54,7 +54,7 @@ class ProductAdapter(
 
         fun bind(product: Product) {
             binding.tvProductName.text = product.namaProduk
-            binding.tvProductCategory.text = product.kategori
+            binding.tvProductCategory.text = product.resolvedIsland
             binding.tvProductPrice.text = FormatUtils.formatRupiah(product.harga)
             val stockLabel = if (product.stok > 0) "Stok: ${product.stok}" else "Stok Habis"
             val origin = product.resolvedAsalDaerah
@@ -103,7 +103,7 @@ class ProductAdapter(
 
         fun bind(product: Product) {
             binding.tvProductName.text = product.namaProduk
-            binding.tvProductCategory.text = product.kategori
+            binding.tvProductCategory.text = product.resolvedIsland
             binding.tvProductPrice.text = FormatUtils.formatRupiah(product.harga)
             val stockLabel = if (product.stok > 0) "Stok: ${product.stok}" else "Stok Habis"
             val origin = product.resolvedAsalDaerah

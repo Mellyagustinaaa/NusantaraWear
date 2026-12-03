@@ -69,10 +69,17 @@
     <string name="hint_image_format">Format JPG, PNG, WEBP (Kamera, Galeri &amp; Drag-Drop)</string>
     <string name="cd_image_preview">Pratinjau Gambar Produk</string>
     <string name="label_product_name">Nama Produk</string>
-    <string name="label_product_category">Kategori Produk</string>
+    <string name="label_product_category">Asal Pulau (Kategori)</string>
     <string name="label_product_price">Harga (Rp)</string>
     <string name="label_product_stock">Jumlah Stok</string>
     <string name="label_product_desc">Deskripsi Produk</string>
+    <string name="label_seller_whatsapp">Nomor WhatsApp Penjual</string>
+    <string name="hint_seller_whatsapp">Contoh: 081234567890 atau 6281234567890</string>
+    <string name="label_buyer_address">Alamat Pengiriman</string>
+    <string name="label_seller_address">Alamat Toko / Penjual</string>
+    <string name="hint_address">Contoh: Jl. Merdeka No. 10, Kec. Coblong, Bandung</string>
+    <string name="profile_label_address">Alamat</string>
+    <string name="btn_edit_address">Ubah Alamat</string>
     <string name="btn_pick_image">Galeri / File</string>
     <string name="btn_take_photo">Kamera</string>
     <string name="btn_change_image">Galeri / File</string>
@@ -94,18 +101,13 @@
     <string name="empty_product_desc">Tidak ada produk yang cocok dengan kata kunci atau filter kategori yang dipilih.</string>
     <string name="error_product_default">Terjadi kesalahan saat memuat produk.</string>
 
-    <!-- Categories -->
+    <!-- Categories (5 Pulau Besar Indonesia) -->
     <string name="cat_all">Semua</string>
-    <string name="cat_pakaian_pengantin">Pakaian Pengantin</string>
-    <string name="cat_pakaian_formal">Pakaian Formal</string>
-    <string name="cat_pakaian_pesta">Pakaian Pesta</string>
-    <string name="cat_pakaian_upacara">Pakaian Upacara</string>
-    <string name="cat_batik">Batik</string>
-    <string name="cat_tenun">Tenun</string>
-    <string name="cat_songket">Songket</string>
-    <string name="cat_kebaya">Kebaya</string>
-    <string name="cat_fashion_etnik">Fashion Etnik</string>
-    <string name="cat_aksesoris">Aksesoris Lokal</string>
+    <string name="cat_sumatra">Sumatra</string>
+    <string name="cat_jawa">Jawa</string>
+    <string name="cat_kalimantan">Kalimantan</string>
+    <string name="cat_sulawesi">Sulawesi</string>
+    <string name="cat_papua">Papua</string>
 
     <!-- Profile -->
     <string name="profile_title">Profil Pengguna</string>

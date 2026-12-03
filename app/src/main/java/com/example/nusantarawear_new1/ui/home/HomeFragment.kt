@@ -154,36 +154,24 @@ class HomeFragment : Fragment() {
             productViewModel.fetchProducts()
         }
 
-        // Navigasi kategori menuju katalog dengan filter aktif
-        binding.chipHomePengantin.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_PAKAIAN_PENGANTIN)
+        // Navigasi kategori 5 pulau menuju katalog dengan filter aktif
+        binding.chipHomeAll.setOnClickListener {
+            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_ALL)
         }
-        binding.chipHomeFormal.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_PAKAIAN_FORMAL)
+        binding.chipHomeSumatra.setOnClickListener {
+            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.ISLAND_SUMATRA)
         }
-        binding.chipHomePesta.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_PAKAIAN_PESTA)
+        binding.chipHomeJawa.setOnClickListener {
+            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.ISLAND_JAWA)
         }
-        binding.chipHomeUpacara.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_PAKAIAN_UPACARA)
+        binding.chipHomeKalimantan.setOnClickListener {
+            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.ISLAND_KALIMANTAN)
         }
-        binding.chipHomeBatik.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_BATIK)
+        binding.chipHomeSulawesi.setOnClickListener {
+            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.ISLAND_SULAWESI)
         }
-        binding.chipHomeTenun.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_TENUN)
-        }
-        binding.chipHomeSongket.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_SONGKET)
-        }
-        binding.chipHomeKebaya.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_KEBAYA)
-        }
-        binding.chipHomeEtnik.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_FASHION_ETNIK)
-        }
-        binding.chipHomeAksesoris.setOnClickListener {
-            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.CATEGORY_AKSESORIS)
+        binding.chipHomePapua.setOnClickListener {
+            (activity as? MainActivity)?.navigateToCatalogWithCategory(Constants.ISLAND_PAPUA)
         }
     }
 
@@ -268,12 +256,16 @@ class HomeFragment : Fragment() {
         val intent = Intent(requireContext(), ProductDetailActivity::class.java).apply {
             putExtra(Constants.EXTRA_PRODUCT_ID, product.id)
             putExtra(Constants.EXTRA_PRODUCT_NAME, product.namaProduk)
-            putExtra(Constants.EXTRA_PRODUCT_ASAL_DAERAH, product.asalDaerah)
+            putExtra(Constants.EXTRA_PRODUCT_ASAL_DAERAH, product.resolvedAsalDaerah)
             putExtra(Constants.EXTRA_PRODUCT_DESC, product.deskripsi)
             putExtra(Constants.EXTRA_PRODUCT_PRICE, product.harga)
-            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.kategori)
+            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.resolvedIsland)
             putExtra(Constants.EXTRA_PRODUCT_STOCK, product.stok)
             putExtra(Constants.EXTRA_PRODUCT_IMAGE_URL, product.imageUrl)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_ID, product.sellerId)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_NAME, product.sellerName)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_WHATSAPP, product.sellerWhatsApp)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_ADDRESS, product.sellerAddress)
             putExtra(Constants.EXTRA_PRODUCT_CREATED_AT, product.createdAt)
             putExtra(Constants.EXTRA_PRODUCT_UPDATED_AT, product.updatedAt)
         }
@@ -290,9 +282,11 @@ class HomeFragment : Fragment() {
             putExtra(Constants.EXTRA_PRODUCT_NAME, product.namaProduk)
             putExtra(Constants.EXTRA_PRODUCT_DESC, product.deskripsi)
             putExtra(Constants.EXTRA_PRODUCT_PRICE, product.harga)
-            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.kategori)
+            putExtra(Constants.EXTRA_PRODUCT_CATEGORY, product.resolvedIsland)
             putExtra(Constants.EXTRA_PRODUCT_STOCK, product.stok)
             putExtra(Constants.EXTRA_PRODUCT_IMAGE_URL, product.imageUrl)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_WHATSAPP, product.sellerWhatsApp)
+            putExtra(Constants.EXTRA_PRODUCT_SELLER_ADDRESS, product.sellerAddress)
             putExtra(Constants.EXTRA_PRODUCT_CREATED_AT, product.createdAt)
             putExtra(Constants.EXTRA_PRODUCT_UPDATED_AT, product.updatedAt)
         }

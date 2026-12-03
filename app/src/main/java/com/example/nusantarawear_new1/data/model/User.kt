@@ -7,6 +7,8 @@ data class User(
     val nama: String = "",
     val email: String = "",
     val role: String = UserRole.BUYER.code,
+    val whatsapp: String = "",
+    val alamat: String = "",
     val createdAt: Long = 0L
 ) {
     val userRole: UserRole
@@ -21,6 +23,8 @@ data class User(
             "nama" to nama,
             "email" to email,
             "role" to userRole.code,
+            "whatsapp" to whatsapp,
+            "alamat" to alamat,
             "createdAt" to createdAt
         )
     }
@@ -34,6 +38,8 @@ data class User(
                 nama = doc.getString("nama") ?: "",
                 email = doc.getString("email") ?: "",
                 role = UserRole.fromString(rawRole).code,
+                whatsapp = doc.getString("whatsapp") ?: "",
+                alamat = doc.getString("alamat") ?: "",
                 createdAt = (doc.get("createdAt") as? Number)?.toLong() ?: 0L
             )
         }

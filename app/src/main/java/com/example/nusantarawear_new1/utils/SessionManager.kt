@@ -12,6 +12,8 @@ object SessionManager {
     private const val KEY_NAME = "user_name"
     private const val KEY_EMAIL = "user_email"
     private const val KEY_ROLE = "user_role"
+    private const val KEY_WHATSAPP = "user_whatsapp"
+    private const val KEY_ALAMAT = "user_alamat"
     private const val KEY_CREATED_AT = "user_created_at"
     private const val KEY_FAVORITES = "buyer_favorite_ids"
     private const val KEY_ORDERS = "nusantarawear_orders"
@@ -32,6 +34,8 @@ object SessionManager {
             putString(KEY_NAME, user.nama)
             putString(KEY_EMAIL, user.email)
             putString(KEY_ROLE, user.userRole.code)
+            putString(KEY_WHATSAPP, user.whatsapp)
+            putString(KEY_ALAMAT, user.alamat)
             putLong(KEY_CREATED_AT, user.createdAt)
             apply()
         }
@@ -50,8 +54,18 @@ object SessionManager {
             nama = sp.getString(KEY_NAME, "Pengguna NusantaraWear").orEmpty(),
             email = sp.getString(KEY_EMAIL, "").orEmpty(),
             role = UserRole.fromString(sp.getString(KEY_ROLE, UserRole.BUYER.code)).code,
+            whatsapp = sp.getString(KEY_WHATSAPP, "").orEmpty(),
+            alamat = sp.getString(KEY_ALAMAT, "").orEmpty(),
             createdAt = sp.getLong(KEY_CREATED_AT, 0L)
         )
+    }
+
+    fun getCurrentWhatsApp(): String = prefs?.getString(KEY_WHATSAPP, "").orEmpty()
+
+    fun getCurrentAddress(): String = prefs?.getString(KEY_ALAMAT, "").orEmpty()
+
+    fun updateAddress(alamat: String) {
+        prefs?.edit()?.putString(KEY_ALAMAT, alamat.trim())?.apply()
     }
 
     fun getCurrentRole(): UserRole {
@@ -109,6 +123,8 @@ object SessionManager {
             remove(KEY_NAME)
             remove(KEY_EMAIL)
             remove(KEY_ROLE)
+            remove(KEY_WHATSAPP)
+            remove(KEY_ALAMAT)
             remove(KEY_CREATED_AT)
             apply()
         }
